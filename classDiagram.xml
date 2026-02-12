@@ -1,0 +1,228 @@
+<mxfile host="app.diagrams.net">
+    <diagram name="Page-1" id="2cc2d294-239b-7891-06c6-7ea68961a60a">
+        <mxGraphModel dx="1426" dy="881" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                
+                <!-- CLASSES PRINCIPALES -->
+                
+                <!-- User Class -->
+                <mxCell id="User" value="&lt;b&gt;User&lt;/b&gt;&lt;br&gt;---------------------------&lt;br&gt;- id: int&lt;br&gt;- email: string&lt;br&gt;- password: string&lt;br&gt;- role: enum&lt;br&gt;- firstName: string&lt;br&gt;- lastName: string&lt;br&gt;- university: string&lt;br&gt;- avatar: string&lt;br&gt;- isVerified: boolean&lt;br&gt;- isActive: boolean&lt;br&gt;- createdAt: datetime&lt;br&gt;- updatedAt: datetime&lt;br&gt;---------------------------&lt;br&gt;+ register()&lt;br&gt;+ login()&lt;br&gt;+ updateProfile()&lt;br&gt;+ deactivate()" style="swimlane;whiteSpace=wrap;html=1;fillColor=#F8F9FA;strokeColor=#2E86C1;strokeWidth=2;" vertex="1" parent="1">
+                    <mxGeometry x="100" y="100" width="200" height="320" as="geometry"/>
+                </mxCell>
+
+                <!-- Student Class -->
+                <mxCell id="Student" value="&lt;b&gt;Student&lt;/b&gt;&lt;br&gt;---------------------------&lt;br&gt;- fieldOfStudy: string&lt;br&gt;- yearOfStudy: int&lt;br&gt;- learningGoals: text&lt;br&gt;---------------------------&lt;br&gt;+ searchMentors()&lt;br&gt;+ bookSession()&lt;br&gt;+ manageBookings()&lt;br&gt;+ giveReview()" style="swimlane;whiteSpace=wrap;html=1;fillColor=#E8F5E8;strokeColor=#28A745;strokeWidth=2;" vertex="1" parent="1">
+                    <mxGeometry x="100" y="450" width="200" height="220" as="geometry"/>
+                </mxCell>
+
+                <!-- Mentor Class -->
+                <mxCell id="Mentor" value="&lt;b&gt;Mentor&lt;/b&gt;&lt;br&gt;---------------------------&lt;br&gt;- motivation: text&lt;br&gt;- teachingApproach: text&lt;br&gt;- cvPath: string&lt;br&gt;- studentCardPath: string&lt;br&gt;- totalHours: decimal&lt;br&gt;- averageRating: decimal&lt;br&gt;---------------------------&lt;br&gt;+ manageAvailability()&lt;br&gt;+ validateBooking()&lt;br&gt;+ updateSubjects()&lt;br&gt;+ getStatistics()" style="swimlane;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#007BFF;strokeWidth=2;" vertex="1" parent="1">
+                    <mxGeometry x="100" y="700" width="200" height="220" as="geometry"/>
+                </mxCell>
+
+                <!-- Admin Class -->
+                <mxCell id="Admin" value="&lt;b&gt;Admin&lt;/b&gt;&lt;br&gt;---------------------------&lt;br&gt;- permissions: json&lt;br&gt;- lastLogin: datetime&lt;br&gt;---------------------------&lt;br&gt;+ validateMentor()&lt;br&gt;+ manageUsers()&lt;br&gt;+ viewAnalytics()&lt;br&gt;+ moderateContent()" style="swimlane;whiteSpace=wrap;html=1;fillColor=#FFF3CD;strokeColor=#FFC107;strokeWidth=2;" vertex="1" parent="1">
+                    <mxGeometry x="100" y="950" width="200" height="180" as="geometry"/>
+                </mxCell>
+
+                <!-- Subject Class -->
+                <mxCell id="Subject" value="&lt;b&gt;Subject&lt;/b&gt;&lt;br&gt;---------------------------&lt;br&gt;- id: int&lt;br&gt;- name: string&lt;br&gt;- category: string&lt;br&gt;- description: text&lt;br&gt;- isActive: boolean&lt;br&gt;---------------------------&lt;br&gt;+ getPopularSubjects()&lt;br&gt;+ getMentorsBySubject()" style="swimlane;whiteSpace=wrap;html=1;fillColor=#F8F9FA;strokeColor=#2E86C1;strokeWidth=2;" vertex="1" parent="1">
+                    <mxGeometry x="400" y="100" width="200" height="200" as="geometry"/>
+                </mxCell>
+
+                <!-- MentorSubject Class -->
+                <mxCell id="MentorSubject" value="&lt;b&gt;MentorSubject&lt;/b&gt;&lt;br&gt;---------------------------&lt;br&gt;- id: int&lt;br&gt;- expertiseLevel: enum&lt;br&gt;- yearsExperience: int&lt;br&gt;- description: text&lt;br&gt;- isVerified: boolean&lt;br&gt;---------------------------&lt;br&gt;+ verifyExpertise()" style="swimlane;whiteSpace=wrap;html=1;fillColor=#E8EAF6;strokeColor=#3F51B5;strokeWidth=2;" vertex="1" parent="1">
+                    <mxGeometry x="400" y="350" width="200" height="180" as="geometry"/>
+                </mxCell>
+
+                <!-- Availability Class -->
+                <mxCell id="Availability" value="&lt;b&gt;Availability&lt;/b&gt;&lt;br&gt;---------------------------&lt;br&gt;- id: int&lt;br&gt;- dayOfWeek: enum&lt;br&gt;- startTime: time&lt;br&gt;- endTime: time&lt;br&gt;- isRecurring: boolean&lt;br&gt;- modality: enum&lt;br&gt;- isActive: boolean&lt;br&gt;---------------------------&lt;br&gt;+ checkConflicts()&lt;br&gt;+ getUpcomingSlots()" style="swimlane;whiteSpace=wrap;html=1;fillColor=#F8F9FA;strokeColor=#2E86C1;strokeWidth=2;" vertex="1" parent="1">
+                    <mxGeometry x="400" y="570" width="200" height="200" as="geometry"/>
+                </mxCell>
+
+                <!-- Booking Class -->
+                <mxCell id="Booking" value="&lt;b&gt;Booking&lt;/b&gt;&lt;br&gt;---------------------------&lt;br&gt;- id: int&lt;br&gt;- sessionDate: date&lt;br&gt;- startTime: time&lt;br&gt;- endTime: time&lt;br&gt;- duration: int&lt;br&gt;- status: enum&lt;br&gt;- objectives: text&lt;br&gt;- studentNotes: text&lt;br&gt;- meetingLink: string&lt;br&gt;- confirmedAt: datetime&lt;br&gt;- completedAt: datetime&lt;br&gt;---------------------------&lt;br&gt;+ confirm()&lt;br&gt;+ cancel()&lt;br&gt;+ complete()&lt;br&gt;+ generateMeetingLink()" style="swimlane;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#4CAF50;strokeWidth=2;" vertex="1" parent="1">
+                    <mxGeometry x="400" y="800" width="200" height="280" as="geometry"/>
+                </mxCell>
+
+                <!-- Review Class -->
+                <mxCell id="Review" value="&lt;b&gt;Review&lt;/b&gt;&lt;br&gt;---------------------------&lt;br&gt;- id: int&lt;br&gt;- rating: int&lt;br&gt;- clarityRating: int&lt;br&gt;- patienceRating: int&lt;br&gt;- expertiseRating: int&lt;br&gt;- title: string&lt;br&gt;- comment: text&lt;br&gt;- mentorReply: text&lt;br&gt;- isApproved: boolean&lt;br&gt;---------------------------&lt;br&gt;+ calculateAverage()&lt;br&gt;+ approve()" style="swimlane;whiteSpace=wrap;html=1;fillColor=#F8F9FA;strokeColor=#2E86C1;strokeWidth=2;" vertex="1" parent="1">
+                    <mxGeometry x="700" y="100" width="200" height="240" as="geometry"/>
+                </mxCell>
+
+                <!-- Badge Class -->
+                <mxCell id="Badge" value="&lt;b&gt;Badge&lt;/b&gt;&lt;br&gt;---------------------------&lt;br&gt;- id: int&lt;br&gt;- name: string&lt;br&gt;- description: text&lt;br&gt;- icon: string&lt;br&gt;- badgeType: enum&lt;br&gt;- criteriaType: enum&lt;br&gt;- criteriaValue: decimal&lt;br&gt;- color: string&lt;br&gt;---------------------------&lt;br&gt;+ awardAutomatically()&lt;br&gt;+ checkCriteria()" style="swimlane;whiteSpace=wrap;html=1;fillColor=#FFF3CD;strokeColor=#FFC107;strokeWidth=2;" vertex="1" parent="1">
+                    <mxGeometry x="700" y="380" width="200" height="220" as="geometry"/>
+                </mxCell>
+
+                <!-- VolunteerStats Class -->
+                <mxCell id="VolunteerStats" value="&lt;b&gt;VolunteerStats&lt;/b&gt;&lt;br&gt;---------------------------&lt;br&gt;- id: int&lt;br&gt;- totalSessions: int&lt;br&gt;- totalHours: decimal&lt;br&gt;- totalStudents: int&lt;br&gt;- sessionsThisMonth: int&lt;br&gt;- averageRating: decimal&lt;br&gt;- responseRate: decimal&lt;br&gt;- lastSessionAt: datetime&lt;br&gt;---------------------------&lt;br&gt;+ updateStats()&lt;br&gt;+ calculateProgress()" style="swimlane;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#007BFF;strokeWidth=2;" vertex="1" parent="1">
+                    <mxGeometry x="700" y="640" width="200" height="240" as="geometry"/>
+                </mxCell>
+
+                <!-- Message Class -->
+                <mxCell id="Message" value="&lt;b&gt;Message&lt;/b&gt;&lt;br&gt;---------------------------&lt;br&gt;- id: int&lt;br&gt;- messageType: enum&lt;br&gt;- content: text&lt;br&gt;- filePath: string&lt;br&gt;- isRead: boolean&lt;br&gt;- readAt: datetime&lt;br&gt;---------------------------&lt;br&gt;+ markAsRead()&lt;br&gt;+ attachFile()" style="swimlane;whiteSpace=wrap;html=1;fillColor=#F8F9FA;strokeColor=#2E86C1;strokeWidth=2;" vertex="1" parent="1">
+                    <mxGeometry x="700" y="920" width="200" height="180" as="geometry"/>
+                </mxCell>
+
+                <!-- RELATIONS D'HÉRITAGE -->
+                <mxCell id="inheritance1" value="" style="endArrow=block;endFill=1;endSize=12;html=1;rounded=0;exitX=0.5;exitY=0;entryX=0.5;entryY=1;strokeColor=#2E86C1;strokeWidth=2;" edge="1" parent="1" source="Student" target="User">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="200" y="450" as="sourcePoint"/>
+                        <mxPoint x="250" y="400" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+
+                <mxCell id="inheritance2" value="" style="endArrow=block;endFill=1;endSize=12;html=1;rounded=0;exitX=0.5;exitY=0;entryX=0.5;entryY=1;strokeColor=#2E86C1;strokeWidth=2;" edge="1" parent="1" source="Mentor" target="User">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="200" y="700" as="sourcePoint"/>
+                        <mxPoint x="250" y="650" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+
+                <mxCell id="inheritance3" value="" style="endArrow=block;endFill=1;endSize=12;html=1;rounded=0;exitX=0.5;exitY=0;entryX=0.5;entryY=1;strokeColor=#2E86C1;strokeWidth=2;" edge="1" parent="1" source="Admin" target="User">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="200" y="950" as="sourcePoint"/>
+                        <mxPoint x="250" y="900" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+
+                <!-- RELATIONS D'ASSOCIATION -->
+
+                <!-- User 1..* - Availability -->
+                <mxCell id="assoc1" value="defines" style="endArrow=open;endFill=0;endSize=12;html=1;rounded=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#2E86C1;strokeWidth=2;dashed=1;" edge="1" parent="1" source="User" target="Availability">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="300" y="260" as="sourcePoint"/>
+                        <mxPoint x="400" y="670" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+
+                <!-- User 1..* - Message -->
+                <mxCell id="assoc2" value="sends" style="endArrow=open;endFill=0;endSize=12;html=1;rounded=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#2E86C1;strokeWidth=2;dashed=1;" edge="1" parent="1" source="User" target="Message">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="300" y="260" as="sourcePoint"/>
+                        <mxPoint x="700" y="1010" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+
+                <!-- User 1..* - VolunteerStats -->
+                <mxCell id="assoc3" value="has" style="endArrow=open;endFill=0;endSize=12;html=1;rounded=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#2E86C1;strokeWidth=2;dashed=1;" edge="1" parent="1" source="User" target="VolunteerStats">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="300" y="260" as="sourcePoint"/>
+                        <mxPoint x="700" y="760" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+
+                <!-- Mentor 1..* - MentorSubject -->
+                <mxCell id="assoc4" value="teaches" style="endArrow=open;endFill=0;endSize=12;html=1;rounded=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#007BFF;strokeWidth=2;dashed=1;" edge="1" parent="1" source="Mentor" target="MentorSubject">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="300" y="810" as="sourcePoint"/>
+                        <mxPoint x="400" y="440" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+
+                <!-- Subject 1..* - MentorSubject -->
+                <mxCell id="assoc5" value="categorized_in" style="endArrow=open;endFill=0;endSize=12;html=1;rounded=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#2E86C1;strokeWidth=2;dashed=1;" edge="1" parent="1" source="Subject" target="MentorSubject">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="600" y="200" as="sourcePoint"/>
+                        <mxPoint x="400" y="440" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+
+                <!-- Mentor 1..* - Booking -->
+                <mxCell id="assoc6" value="gives" style="endArrow=open;endFill=0;endSize=12;html=1;rounded=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#007BFF;strokeWidth=2;dashed=1;" edge="1" parent="1" source="Mentor" target="Booking">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="300" y="810" as="sourcePoint"/>
+                        <mxPoint x="400" y="940" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+
+                <!-- Student 1..* - Booking -->
+                <mxCell id="assoc7" value="receives" style="endArrow=open;endFill=0;endSize=12;html=1;rounded=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#28A745;strokeWidth=2;dashed=1;" edge="1" parent="1" source="Student" target="Booking">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="300" y="560" as="sourcePoint"/>
+                        <mxPoint x="400" y="940" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+
+                <!-- Subject 1..* - Booking -->
+                <mxCell id="assoc8" value="concerns" style="endArrow=open;endFill=0;endSize=12;html=1;rounded=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#2E86C1;strokeWidth=2;dashed=1;" edge="1" parent="1" source="Subject" target="Booking">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="600" y="200" as="sourcePoint"/>
+                        <mxPoint x="400" y="940" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+
+                <!-- Booking 1..1 - Review -->
+                <mxCell id="assoc9" value="has" style="endArrow=open;endFill=0;endSize=12;html=1;rounded=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#4CAF50;strokeWidth=2;dashed=1;" edge="1" parent="1" source="Booking" target="Review">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="600" y="940" as="sourcePoint"/>
+                        <mxPoint x="700" y="220" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+
+                <!-- Booking 1..* - Message -->
+                <mxCell id="assoc10" value="contains" style="endArrow=open;endFill=0;endSize=12;html=1;rounded=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#4CAF50;strokeWidth=2;dashed=1;" edge="1" parent="1" source="Booking" target="Message">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="600" y="940" as="sourcePoint"/>
+                        <mxPoint x="700" y="1010" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+
+                <!-- User 1..* - Badge -->
+                <mxCell id="assoc11" value="earns" style="endArrow=open;endFill=0;endSize=12;html=1;rounded=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#2E86C1;strokeWidth=2;dashed=1;" edge="1" parent="1" source="User" target="Badge">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="300" y="260" as="sourcePoint"/>
+                        <mxPoint x="700" y="490" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+
+                <!-- Badge 1..* - User -->
+                <mxCell id="assoc12" value="awarded_to" style="endArrow=open;endFill=0;endSize=12;html=1;rounded=0;exitX=0;exitY=0.5;entryX=1;entryY=0.5;strokeColor=#FFC107;strokeWidth=2;dashed=1;" edge="1" parent="1" source="Badge" target="User">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="700" y="490" as="sourcePoint"/>
+                        <mxPoint x="300" y="260" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+
+                <!-- RELATIONS DE COMPOSITION -->
+
+                <!-- MentorSubject *- Subject -->
+                <mxCell id="comp1" value="includes" style="endArrow=diamond;endFill=1;endSize=12;html=1;rounded=0;exitX=0;exitY=0.5;entryX=1;entryY=0.5;strokeColor=#3F51B5;strokeWidth=2;" edge="1" parent="1" source="MentorSubject" target="Subject">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="400" y="440" as="sourcePoint"/>
+                        <mxPoint x="600" y="200" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+
+                <!-- VolunteerStats *- Mentor -->
+                <mxCell id="comp2" value="tracks" style="endArrow=diamond;endFill=1;endSize=12;html=1;rounded=0;exitX=0;exitY=0.5;entryX=1;entryY=0.5;strokeColor=#007BFF;strokeWidth=2;" edge="1" parent="1" source="VolunteerStats" target="Mentor">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="700" y="760" as="sourcePoint"/>
+                        <mxPoint x="300" y="810" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+
+                <!-- NOTES ET EXPLICATIONS -->
+                <mxCell id="note1" value="&lt;b&gt;Classe de base pour tous les utilisateurs&lt;/b&gt;&lt;br&gt;Gère l'authentification et les informations communes&lt;br&gt;Rôles: student, mentor, admin, super_admin" style="text;html=1;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=fill;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;strokeWidth=1;" vertex="1" parent="1">
+                    <mxGeometry x="50" y="50" width="300" height="60" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="note2" value="&lt;b&gt;Profil bénévole validé&lt;/b&gt;&lt;br&gt;Statistiques de bénévolat automatiques&lt;br&gt;Système de reconnaissance intégré" style="text;html=1;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=fill;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;strokeWidth=1;" vertex="1" parent="1">
+                    <mxGeometry x="50" y="650" width="300" height="60" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="note3" value="&lt;b&gt;Processus 100% gratuit&lt;/b&gt;&lt;br&gt;Statuts: pending, confirmed, completed, cancelled&lt;br&gt;Génération automatique de liens Jitsi" style="text;html=1;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=fill;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;strokeWidth=1;" vertex="1" parent="1">
+                    <mxGeometry x="350" y="750" width="300" height="60" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="note4" value="&lt;b&gt;Système de reconnaissance&lt;/b&gt;&lt;br&gt;Types: progression, achievement, special&lt;br&gt;Attribution automatique ou manuelle" style="text;html=1;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=fill;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;strokeWidth=1;" vertex="1" parent="1">
+                    <mxGeometry x="650" y="330" width="300" height="60" as="geometry"/>
+                </mxCell>
+
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

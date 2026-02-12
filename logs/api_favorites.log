@@ -1,0 +1,24 @@
+[2026-01-03 16:34:08] Error in api_favorite.php: SQLSTATE[HY093]: Invalid parameter number
+Request: {"method":"GET","uri":"\/studybuddy\/model\/student\/api_favorite.php?action=list&sort=recent","get":{"action":"list","sort":"recent"},"post":null}
+Trace: #0 C:\wamp64\www\studybuddy\model\student\StudentFavoritesModel.php(47): PDOStatement->execute()
+#1 C:\wamp64\www\studybuddy\model\student\api_favorite.php(26): StudentFavoritesModel->getFavorites(365610281, Array)
+#2 {main}
+
+[2026-01-03 16:34:16] Error in api_favorite.php: SQLSTATE[HY093]: Invalid parameter number
+Request: {"method":"GET","uri":"\/studybuddy\/model\/student\/api_favorite.php?action=list&sort=recent","get":{"action":"list","sort":"recent"},"post":null}
+Trace: #0 C:\wamp64\www\studybuddy\model\student\StudentFavoritesModel.php(47): PDOStatement->execute()
+#1 C:\wamp64\www\studybuddy\model\student\api_favorite.php(26): StudentFavoritesModel->getFavorites(365610281, Array)
+#2 {main}
+
+[2026-01-03 16:34:55] Error in api_favorite.php: SQLSTATE[HY093]: Invalid parameter number
+Request: {"method":"GET","uri":"\/studybuddy\/model\/student\/api_favorite.php?action=list&sort=recent","get":{"action":"list","sort":"recent"},"post":null}
+Trace: #0 C:\wamp64\www\studybuddy\model\student\StudentFavoritesModel.php(47): PDOStatement->execute()
+#1 C:\wamp64\www\studybuddy\model\student\api_favorite.php(26): StudentFavoritesModel->getFavorites(365610281, Array)
+#2 {main}
+
+[2026-01-03 18:08:16] Error in api_favorite.php: SQLSTATE[HY093]: Invalid parameter number
+Request: {"method":"GET","uri":"\/studybuddy\/model\/student\/api_favorite.php?action=list&sort=recent","get":{"action":"list","sort":"recent"},"post":null}
+Trace: #0 C:\wamp64\www\studybuddy\model\student\StudentFavoritesModel.php(47): PDOStatement->execute()
+#1 C:\wamp64\www\studybuddy\model\student\api_favorite.php(26): StudentFavoritesModel->getFavorites(365610281, Array)
+#2 {main}
+

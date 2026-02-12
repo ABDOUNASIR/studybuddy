@@ -1,0 +1,230 @@
+<mxfile host="app.diagrams.net">
+    <diagram name="Page-1" id="2cc2d294-239b-7891-06c6-7ea68961a60a">
+        <mxGraphModel dx="1426" dy="881" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                
+                <!-- ============================================= -->
+                <!-- ENTITÉ PRINCIPALE : USER -->
+                <!-- ============================================= -->
+                <mxCell id="user" value="&lt;b&gt;USER&lt;/b&gt;&lt;br&gt;(utilisateur)&lt;br&gt;---------------------------&lt;br&gt;id_user &lt;b&gt;PK&lt;/b&gt;&lt;br&gt;email&lt;br&gt;password&lt;br&gt;role&lt;br&gt;first_name&lt;br&gt;last_name&lt;br&gt;university&lt;br&gt;field_of_study&lt;br&gt;year_of_study&lt;br&gt;avatar&lt;br&gt;bio&lt;br&gt;motivation&lt;br&gt;teaching_approach&lt;br&gt;is_verified&lt;br&gt;is_active&lt;br&gt;created_at&lt;br&gt;updated_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1976D2;strokeWidth=2;" vertex="1" parent="1">
+                    <mxGeometry x="400" y="100" width="200" height="380" as="geometry"/>
+                </mxCell>
+
+                <!-- ============================================= -->
+                <!-- ENTITÉS LIÉES DIRECTEMENT À USER -->
+                <!-- ============================================= -->
+
+                <!-- AVAILABILITY -->
+                <mxCell id="availability" value="&lt;b&gt;AVAILABILITY&lt;/b&gt;&lt;br&gt;(disponibilité)&lt;br&gt;---------------------------&lt;br&gt;id_availability &lt;b&gt;PK&lt;/b&gt;&lt;br&gt;#id_user &lt;b&gt;FK&lt;/b&gt;&lt;br&gt;availability_type&lt;br&gt;day_of_week&lt;br&gt;specific_date&lt;br&gt;start_time&lt;br&gt;end_time&lt;br&gt;modality&lt;br&gt;location&lt;br&gt;is_active&lt;br&gt;created_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E5F5;strokeColor=#7B1FA2;strokeWidth=2;" vertex="1" parent="1">
+                    <mxGeometry x="100" y="100" width="200" height="280" as="geometry"/>
+                </mxCell>
+
+                <!-- VOLUNTEER_STATS -->
+                <mxCell id="volunteer_stats" value="&lt;b&gt;VOLUNTEER_STATS&lt;/b&gt;&lt;br&gt;(statistiques bénévolat)&lt;br&gt;---------------------------&lt;br&gt;id_stats &lt;b&gt;PK&lt;/b&gt;&lt;br&gt;#user_id &lt;b&gt;FK&lt;/b&gt;&lt;br&gt;total_sessions&lt;br&gt;total_hours&lt;br&gt;total_students_helped&lt;br&gt;sessions_this_month&lt;br&gt;hours_this_month&lt;br&gt;average_rating&lt;br&gt;response_rate&lt;br&gt;cancellation_rate&lt;br&gt;last_session_at&lt;br&gt;updated_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E8;strokeColor=#388E3C;strokeWidth=2;" vertex="1" parent="1">
+                    <mxGeometry x="700" y="100" width="200" height="300" as="geometry"/>
+                </mxCell>
+
+                <!-- FAVORITE -->
+                <mxCell id="favorite" value="&lt;b&gt;FAVORITE&lt;/b&gt;&lt;br&gt;(favori)&lt;br&gt;---------------------------&lt;br&gt;id_favorite &lt;b&gt;PK&lt;/b&gt;&lt;br&gt;#student_id &lt;b&gt;FK&lt;/b&gt;&lt;br&gt;#mentor_id &lt;b&gt;FK&lt;/b&gt;&lt;br&gt;notes&lt;br&gt;created_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF3E0;strokeColor=#F57C00;strokeWidth=2;" vertex="1" parent="1">
+                    <mxGeometry x="100" y="450" width="200" height="180" as="geometry"/>
+                </mxCell>
+
+                <!-- ============================================= -->
+                <!-- ENTITÉS DE CONTENU -->
+                <!-- ============================================= -->
+
+                <!-- SUBJECT -->
+                <mxCell id="subject" value="&lt;b&gt;SUBJECT&lt;/b&gt;&lt;br&gt;(matière)&lt;br&gt;---------------------------&lt;br&gt;id_subject &lt;b&gt;PK&lt;/b&gt;&lt;br&gt;name&lt;br&gt;category&lt;br&gt;description&lt;br&gt;icon&lt;br&gt;is_active&lt;br&gt;created_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F5FE;strokeColor=#0288D1;strokeWidth=2;" vertex="1" parent="1">
+                    <mxGeometry x="100" y="700" width="200" height="200" as="geometry"/>
+                </mxCell>
+
+                <!-- MENTOR_SUBJECT -->
+                <mxCell id="mentor_subject" value="&lt;b&gt;MENTOR_SUBJECT&lt;/b&gt;&lt;br&gt;(compétence mentor)&lt;br&gt;---------------------------&lt;br&gt;id_mentor_subject &lt;b&gt;PK&lt;/b&gt;&lt;br&gt;#id_user &lt;b&gt;FK&lt;/b&gt;&lt;br&gt;#id_subject &lt;b&gt;FK&lt;/b&gt;&lt;br&gt;expertise_level&lt;br&gt;years_experience&lt;br&gt;description&lt;br&gt;is_verified&lt;br&gt;#verified_by &lt;b&gt;FK&lt;/b&gt;&lt;br&gt;verified_at&lt;br&gt;created_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE4EC;strokeColor=#C2185B;strokeWidth=2;" vertex="1" parent="1">
+                    <mxGeometry x="100" y="950" width="200" height="250" as="geometry"/>
+                </mxCell>
+
+                <!-- BADGE -->
+                <mxCell id="badge" value="&lt;b&gt;BADGE&lt;/b&gt;&lt;br&gt;(badge)&lt;br&gt;---------------------------&lt;br&gt;id_badge &lt;b&gt;PK&lt;/b&gt;&lt;br&gt;name&lt;br&gt;description&lt;br&gt;icon&lt;br&gt;badge_type&lt;br&gt;criteria_type&lt;br&gt;criteria_value&lt;br&gt;color&lt;br&gt;is_active&lt;br&gt;created_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF9C4;strokeColor=#FBC02D;strokeWidth=2;" vertex="1" parent="1">
+                    <mxGeometry x="400" y="550" width="200" height="250" as="geometry"/>
+                </mxCell>
+
+                <!-- USER_BADGE -->
+                <mxCell id="user_badge" value="&lt;b&gt;USER_BADGE&lt;/b&gt;&lt;br&gt;(badge utilisateur)&lt;br&gt;---------------------------&lt;br&gt;id_user_badge &lt;b&gt;PK&lt;/b&gt;&lt;br&gt;#user_id &lt;b&gt;FK&lt;/b&gt;&lt;br&gt;#badge_id &lt;b&gt;FK&lt;/b&gt;&lt;br&gt;#awarded_by &lt;b&gt;FK&lt;/b&gt;&lt;br&gt;awarded_at&lt;br&gt;award_reason&lt;br&gt;is_featured" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E8;strokeColor=#388E3C;strokeWidth=2;" vertex="1" parent="1">
+                    <mxGeometry x="400" y="850" width="200" height="200" as="geometry"/>
+                </mxCell>
+
+                <!-- ============================================= -->
+                <!-- ENTITÉS DE RÉSERVATION ET COMMUNICATION -->
+                <!-- ============================================= -->
+
+                <!-- BOOKING -->
+                <mxCell id="booking" value="&lt;b&gt;BOOKING&lt;/b&gt;&lt;br&gt;(réservation)&lt;br&gt;---------------------------&lt;br&gt;id_booking &lt;b&gt;PK&lt;/b&gt;&lt;br&gt;#mentor_id &lt;b&gt;FK&lt;/b&gt;&lt;br&gt;#student_id &lt;b&gt;FK&lt;/b&gt;&lt;br&gt;#subject_id &lt;b&gt;FK&lt;/b&gt;&lt;br&gt;title&lt;br&gt;description&lt;br&gt;objectives&lt;br&gt;difficulty_level&lt;br&gt;session_date&lt;br&gt;start_time&lt;br&gt;end_time&lt;br&gt;duration_minutes&lt;br&gt;modality&lt;br&gt;meeting_link&lt;br&gt;location&lt;br&gt;status&lt;br&gt;student_notes&lt;br&gt;mentor_notes&lt;br&gt;cancelled_by&lt;br&gt;cancellation_reason&lt;br&gt;confirmed_at&lt;br&gt;completed_at&lt;br&gt;created_at&lt;br&gt;updated_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEBEE;strokeColor=#D32F2F;strokeWidth=2;" vertex="1" parent="1">
+                    <mxGeometry x="700" y="450" width="200" height="420" as="geometry"/>
+                </mxCell>
+
+                <!-- REVIEW -->
+                <mxCell id="review" value="&lt;b&gt;REVIEW&lt;/b&gt;&lt;br&gt;(avis)&lt;br&gt;---------------------------&lt;br&gt;id_review &lt;b&gt;PK&lt;/b&gt;&lt;br&gt;#booking_id &lt;b&gt;FK&lt;/b&gt;&lt;br&gt;#author_id &lt;b&gt;FK&lt;/b&gt;&lt;br&gt;author_role&lt;br&gt;rating&lt;br&gt;clarity_rating&lt;br&gt;patience_rating&lt;br&gt;expertise_rating&lt;br&gt;title&lt;br&gt;comment&lt;br&gt;mentor_reply&lt;br&gt;is_approved&lt;br&gt;created_at&lt;br&gt;updated_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8EAF6;strokeColor=#303F9F;strokeWidth=2;" vertex="1" parent="1">
+                    <mxGeometry x="700" y="950" width="200" height="280" as="geometry"/>
+                </mxCell>
+
+                <!-- MESSAGE -->
+                <mxCell id="message" value="&lt;b&gt;MESSAGE&lt;/b&gt;&lt;br&gt;(message)&lt;br&gt;---------------------------&lt;br&gt;id_message &lt;b&gt;PK&lt;/b&gt;&lt;br&gt;#booking_id &lt;b&gt;FK&lt;/b&gt;&lt;br&gt;#sender_id &lt;b&gt;FK&lt;/b&gt;&lt;br&gt;message_type&lt;br&gt;content&lt;br&gt;file_path&lt;br&gt;file_name&lt;br&gt;is_read&lt;br&gt;read_at&lt;br&gt;created_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E5F5;strokeColor=#7B1FA2;strokeWidth=2;" vertex="1" parent="1">
+                    <mxGeometry x="1000" y="450" width="200" height="240" as="geometry"/>
+                </mxCell>
+
+                <!-- VIDEO_SESSION -->
+                <mxCell id="video_session" value="&lt;b&gt;VIDEO_SESSION&lt;/b&gt;&lt;br&gt;(session vidéo)&lt;br&gt;---------------------------&lt;br&gt;id_video_session &lt;b&gt;PK&lt;/b&gt;&lt;br&gt;#booking_id &lt;b&gt;FK&lt;/b&gt;&lt;br&gt;room_name&lt;br&gt;room_password&lt;br&gt;mentor_joined&lt;br&gt;student_joined&lt;br&gt;start_time&lt;br&gt;end_time&lt;br&gt;actual_duration_minutes&lt;br&gt;recording_url&lt;br&gt;quality_rating&lt;br&gt;created_at&lt;br&gt;updated_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E0F2F1;strokeColor=#00796B;strokeWidth=2;" vertex="1" parent="1">
+                    <mxGeometry x="1000" y="750" width="200" height="280" as="geometry"/>
+                </mxCell>
+
+                <!-- ============================================= -->
+                <!-- ENTITÉS ADMINISTRATIVES -->
+                <!-- ============================================= -->
+
+                <!-- REPORT -->
+                <mxCell id="report" value="&lt;b&gt;REPORT&lt;/b&gt;&lt;br&gt;(signalement)&lt;br&gt;---------------------------&lt;br&gt;id_report &lt;b&gt;PK&lt;/b&gt;&lt;br&gt;#reporter_id &lt;b&gt;FK&lt;/b&gt;&lt;br&gt;#reported_user_id &lt;b&gt;FK&lt;/b&gt;&lt;br&gt;#booking_id &lt;b&gt;FK&lt;/b&gt;&lt;br&gt;report_type&lt;br&gt;title&lt;br&gt;description&lt;br&gt;status&lt;br&gt;priority&lt;br&gt;#assigned_admin_id &lt;b&gt;FK&lt;/b&gt;&lt;br&gt;admin_notes&lt;br&gt;resolution&lt;br&gt;resolved_at&lt;br&gt;created_at&lt;br&gt;updated_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEBEE;strokeColor=#D32F2F;strokeWidth=2;" vertex="1" parent="1">
+                    <mxGeometry x="1000" y="1100" width="200" height="320" as="geometry"/>
+                </mxCell>
+
+                <!-- NOTIFICATION -->
+                <mxCell id="notification" value="&lt;b&gt;NOTIFICATION&lt;/b&gt;&lt;br&gt;(notification)&lt;br&gt;---------------------------&lt;br&gt;id_notification &lt;b&gt;PK&lt;/b&gt;&lt;br&gt;#user_id &lt;b&gt;FK&lt;/b&gt;&lt;br&gt;type&lt;br&gt;title&lt;br&gt;message&lt;br&gt;action_url&lt;br&gt;is_read&lt;br&gt;is_email_sent&lt;br&gt;read_at&lt;br&gt;created_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF3E0;strokeColor=#F57C00;strokeWidth=2;" vertex="1" parent="1">
+                    <mxGeometry x="1300" y="100" width="200" height="240" as="geometry"/>
+                </mxCell>
+
+                <!-- ACTIVITY_LOG -->
+                <mxCell id="activity_log" value="&lt;b&gt;ACTIVITY_LOG&lt;/b&gt;&lt;br&gt;(journal activité)&lt;br&gt;---------------------------&lt;br&gt;id_activity &lt;b&gt;PK&lt;/b&gt;&lt;br&gt;#user_id &lt;b&gt;FK&lt;/b&gt;&lt;br&gt;activity_type&lt;br&gt;description&lt;br&gt;ip_address&lt;br&gt;user_agent&lt;br&gt;url&lt;br&gt;additional_data&lt;br&gt;created_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#616161;strokeWidth=2;" vertex="1" parent="1">
+                    <mxGeometry x="1300" y="400" width="200" height="240" as="geometry"/>
+                </mxCell>
+
+                <!-- SYSTEM_SETTING -->
+                <mxCell id="system_setting" value="&lt;b&gt;SYSTEM_SETTING&lt;/b&gt;&lt;br&gt;(paramètre système)&lt;br&gt;---------------------------&lt;br&gt;id_setting &lt;b&gt;PK&lt;/b&gt;&lt;br&gt;setting_key&lt;br&gt;setting_value&lt;br&gt;setting_type&lt;br&gt;description&lt;br&gt;is_public&lt;br&gt;created_at&lt;br&gt;updated_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8EAF6;strokeColor=#303F9F;strokeWidth=2;" vertex="1" parent="1">
+                    <mxGeometry x="1300" y="700" width="200" height="220" as="geometry"/>
+                </mxCell>
+
+                <!-- ============================================= -->
+                <!-- RELATIONS ENTRE ENTITÉS -->
+                <!-- ============================================= -->
+
+                <!-- USER ◄- GÈRE (0,N) AVAILABILITY -->
+                <mxCell id="rel1" value="GÈRE&#xa;(0,N)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;strokeColor=#1976D2;strokeWidth=2;" edge="1" parent="1" source="user" target="availability">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+
+                <!-- USER - SUIT (1,1) VOLUNTEER_STATS -->
+                <mxCell id="rel2" value="SUIT&#xa;(1,1)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#388E3C;strokeWidth=2;" edge="1" parent="1" source="user" target="volunteer_stats">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+
+                <!-- USER ◄- DÉFINIT (1,1) FAVORITE (student) -->
+                <mxCell id="rel3" value="DÉFINIT&#xa;(1,1)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.25;exitY=1;entryX=0.5;entryY=0;strokeColor=#F57C00;strokeWidth=2;" edge="1" parent="1" source="user" target="favorite">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+
+                <!-- USER ◄- DÉFINIT (1,1) FAVORITE (mentor) -->
+                <mxCell id="rel4" value="EST FAVORI&#xa;(1,1)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=1;entryX=0.5;entryY=0;strokeColor=#F57C00;strokeWidth=2;" edge="1" parent="1" source="user" target="favorite">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+
+                <!-- USER ◄- ENSEIGNE (0,N) MENTOR_SUBJECT -->
+                <mxCell id="rel5" value="ENSEIGNE&#xa;(0,N)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.25;exitY=1;entryX=0.5;entryY=0;strokeColor=#C2185B;strokeWidth=2;" edge="1" parent="1" source="user" target="mentor_subject">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+
+                <!-- USER ◄- ATTRIBUE (0,N) USER_BADGE -->
+                <mxCell id="rel6" value="ATTRIBUE&#xa;(0,N)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=1;entryX=0.5;entryY=0;strokeColor=#388E3C;strokeWidth=2;" edge="1" parent="1" source="user" target="user_badge">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+
+                <!-- USER ◄- MENTOR (1,1) BOOKING -->
+                <mxCell id="rel7" value="MENTOR&#xa;(1,1)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.25;exitY=1;entryX=0.25;entryY=0;strokeColor=#D32F2F;strokeWidth=2;" edge="1" parent="1" source="user" target="booking">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+
+                <!-- USER ◄- STUDENT (1,1) BOOKING -->
+                <mxCell id="rel8" value="STUDENT&#xa;(1,1)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=1;entryX=0.75;entryY=0;strokeColor=#D32F2F;strokeWidth=2;" edge="1" parent="1" source="user" target="booking">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+
+                <!-- USER ◄- AUTHOR (1,1) REVIEW -->
+                <mxCell id="rel9" value="AUTEUR&#xa;(1,1)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=1;entryX=0.5;entryY=0;strokeColor=#303F9F;strokeWidth=2;" edge="1" parent="1" source="user" target="review">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+
+                <!-- USER ◄- SENDER (1,1) MESSAGE -->
+                <mxCell id="rel10" value="EXPÉDITEUR&#xa;(1,1)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0.5;entryY=0;strokeColor=#7B1FA2;strokeWidth=2;" edge="1" parent="1" source="user" target="message">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+
+                <!-- USER ◄- REPORTER (1,1) REPORT -->
+                <mxCell id="rel11" value="SIGNALANT&#xa;(1,1)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.25;entryX=0.5;entryY=0;strokeColor=#D32F2F;strokeWidth=2;" edge="1" parent="1" source="user" target="report">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+
+                <!-- USER ◄- REPORTED (1,1) REPORT -->
+                <mxCell id="rel12" value="SIGNALÉ&#xa;(1,1)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.75;entryX=0.5;entryY=0;strokeColor=#D32F2F;strokeWidth=2;" edge="1" parent="1" source="user" target="report">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+
+                <!-- USER ◄- DESTINATAIRE (1,1) NOTIFICATION -->
+                <mxCell id="rel13" value="DESTINATAIRE&#xa;(1,1)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#F57C00;strokeWidth=2;" edge="1" parent="1" source="user" target="notification">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+
+                <!-- USER ◄- ACTEUR (1,1) ACTIVITY_LOG -->
+                <mxCell id="rel14" value="ACTEUR&#xa;(1,1)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#616161;strokeWidth=2;" edge="1" parent="1" source="user" target="activity_log">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+
+                <!-- SUBJECT ◄- CATÉGORISE (1,N) MENTOR_SUBJECT -->
+                <mxCell id="rel15" value="CATÉGORISE&#xa;(1,N)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#0288D1;strokeWidth=2;" edge="1" parent="1" source="subject" target="mentor_subject">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+
+                <!-- SUBJECT ◄- CONCERNE (1,N) BOOKING -->
+                <mxCell id="rel16" value="CONCERNE&#xa;(1,N)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#0288D1;strokeWidth=2;" edge="1" parent="1" source="subject" target="booking">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+
+                <!-- BADGE ◄- ATTRIBUE (0,N) USER_BADGE -->
+                <mxCell id="rel17" value="ATTRIBUE&#xa;(0,N)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#FBC02D;strokeWidth=2;" edge="1" parent="1" source="badge" target="user_badge">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+
+                <!-- BOOKING ◄- CONTIENT (1,N) MESSAGE -->
+                <mxCell id="rel18" value="CONTIENT&#xa;(1,N)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#D32F2F;strokeWidth=2;" edge="1" parent="1" source="booking" target="message">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+
+                <!-- BOOKING ◄- A (0,1) REVIEW -->
+                <mxCell id="rel19" value="A&#xa;(0,1)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#D32F2F;strokeWidth=2;" edge="1" parent="1" source="booking" target="review">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+
+                <!-- BOOKING ◄- LIÉ (1,1) VIDEO_SESSION -->
+                <mxCell id="rel20" value="LIÉ&#xa;(1,1)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#D32F2F;strokeWidth=2;" edge="1" parent="1" source="booking" target="video_session">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+
+                <!-- BOOKING ◄- SIGNALÉ (0,1) REPORT -->
+                <mxCell id="rel21" value="SIGNALÉ&#xa;(0,1)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#D32F2F;strokeWidth=2;" edge="1" parent="1" source="booking" target="report">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+
+                <!-- ============================================= -->
+                <!-- LÉGENDE ET INFORMATIONS -->
+                <!-- ============================================= -->
+
+                <mxCell id="legend" value="&lt;b&gt;LÉGENDE MCD STUDYBUDDY&lt;/b&gt;&lt;br&gt;---------------------------&lt;br&gt;• &lt;b&gt;PK&lt;/b&gt; : Clé Primaire&lt;br&gt;• &lt;b&gt;FK&lt;/b&gt; : Clé Étrangère&lt;br&gt;• (x,y) : Cardinalités&lt;br&gt;• 14 entités principales&lt;br&gt;• 21 relations&lt;br&gt;• Structure relationnelle complète" style="text;html=1;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=fill;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;strokeWidth=1;" vertex="1" parent="1">
+                    <mxGeometry x="50" y="50" width="250" height="180" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="note_central" value="&lt;b&gt;ENTITÉ CENTRALE : USER&lt;/b&gt;&lt;br&gt;---------------------------&lt;br&gt;• Tous les rôles : student, mentor, admin, super_admin&lt;br&gt;• Profil unifié avec spécialisations&lt;br&gt;• Relations avec 13 autres entités&lt;br&gt;• Gestion centralisée des utilisateurs" style="text;html=1;strokeColor=none;fillColor=#E3F2FD;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=fill;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;strokeWidth=1;" vertex="1" parent="1">
+                    <mxGeometry x="400" y="500" width="200" height="120" as="geometry"/>
+                </mxCell>
+
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

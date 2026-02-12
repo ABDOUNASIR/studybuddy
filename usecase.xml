@@ -1,0 +1,303 @@
+<mxfile host="app.diagrams.net">
+    <diagram name="Page-1" id="2cc2d294-239b-7891-06c6-7ea68961a60a">
+        <mxGraphModel dx="1426" dy="881" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                
+                <!-- Rectangle principal du système -->
+                <mxCell id="system" value="Système StudyBuddy" style="swimlane;whiteSpace=wrap;html=1;fillColor=#f8f9fa;strokeColor=#2E86C1;strokeWidth=2;" vertex="1" parent="1">
+                    <mxGeometry x="120" y="80" width="1580" height="1000" as="geometry"/>
+                </mxCell>
+
+                <!-- Acteurs -->
+                <mxCell id="student" value="Étudiant" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#28A745;strokeColor=#1e7e34;" vertex="1" parent="1">
+                    <mxGeometry x="40" y="200" width="60" height="100" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="mentor" value="Mentor" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#007BFF;strokeColor=#0056b3;" vertex="1" parent="1">
+                    <mxGeometry x="40" y="400" width="60" height="100" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="pendingMentor" value="Mentor En Attente" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#6C757D;strokeColor=#495057;" vertex="1" parent="1">
+                    <mxGeometry x="40" y="600" width="60" height="100" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="admin" value="Administrateur" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#FFC107;strokeColor=#e0a800;" vertex="1" parent="1">
+                    <mxGeometry x="40" y="800" width="60" height="100" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="superAdmin" value="Super Admin" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#DC3545;strokeColor=#c82333;" vertex="1" parent="1">
+                    <mxGeometry x="40" y="1000" width="60" height="100" as="geometry"/>
+                </mxCell>
+
+                <!-- Package: Gestion des Comptes et Authentification -->
+                <mxCell id="accountPackage" value="Gestion des Comptes et Authentification" style="swimlane;whiteSpace=wrap;html=1;fillColor=#E8F5E8;strokeColor=#28A745;" vertex="1" parent="system">
+                    <mxGeometry x="200" y="120" width="300" height="200" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="UC1" value="Créer un compte" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EBF5FB;strokeColor=#2E86C1;" vertex="1" parent="accountPackage">
+                    <mxGeometry x="40" y="40" width="120" height="40" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="UC2" value="Authentifier un utilisateur" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EBF5FB;strokeColor=#2E86C1;" vertex="1" parent="accountPackage">
+                    <mxGeometry x="40" y="100" width="120" height="40" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="UC3" value="Gérer le profil utilisateur" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EBF5FB;strokeColor=#2E86C1;" vertex="1" parent="accountPackage">
+                    <mxGeometry x="40" y="160" width="120" height="40" as="geometry"/>
+                </mxCell>
+
+                <!-- Package: Gestion des Mentorats -->
+                <mxCell id="mentorshipPackage" value="Gestion des Mentorats" style="swimlane;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#007BFF;" vertex="1" parent="system">
+                    <mxGeometry x="550" y="120" width="300" height="200" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="UC4" value="Rechercher un mentor" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EBF5FB;strokeColor=#2E86C1;" vertex="1" parent="mentorshipPackage">
+                    <mxGeometry x="40" y="40" width="120" height="40" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="UC5" value="Réserver une session" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EBF5FB;strokeColor=#2E86C1;" vertex="1" parent="mentorshipPackage">
+                    <mxGeometry x="40" y="100" width="120" height="40" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="UC6" value="Gérer les réservations" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EBF5FB;strokeColor=#2E86C1;" vertex="1" parent="mentorshipPackage">
+                    <mxGeometry x="40" y="160" width="120" height="40" as="geometry"/>
+                </mxCell>
+
+                <!-- Package: Gestion des Sessions -->
+                <mxCell id="sessionsPackage" value="Gestion des Sessions" style="swimlane;whiteSpace=wrap;html=1;fillColor=#FFF3CD;strokeColor=#FFC107;" vertex="1" parent="system">
+                    <mxGeometry x="900" y="120" width="300" height="200" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="UC26" value="Démarrer une session" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EBF5FB;strokeColor=#2E86C1;" vertex="1" parent="sessionsPackage">
+                    <mxGeometry x="40" y="40" width="120" height="40" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="UC27" value="Terminer une session" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EBF5FB;strokeColor=#2E86C1;" vertex="1" parent="sessionsPackage">
+                    <mxGeometry x="40" y="100" width="120" height="40" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="UC13" value="Gérer le planning" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EBF5FB;strokeColor=#2E86C1;" vertex="1" parent="sessionsPackage">
+                    <mxGeometry x="40" y="160" width="120" height="40" as="geometry"/>
+                </mxCell>
+
+                <!-- Package: Évaluation et Feedback -->
+                <mxCell id="feedbackPackage" value="Évaluation et Feedback" style="swimlane;whiteSpace=wrap;html=1;fillColor=#F8D7DA;strokeColor=#DC3545;" vertex="1" parent="system">
+                    <mxGeometry x="1250" y="120" width="300" height="200" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="UC7" value="Évaluer une session" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EBF5FB;strokeColor=#2E86C1;" vertex="1" parent="feedbackPackage">
+                    <mxGeometry x="40" y="40" width="120" height="40" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="UC29" value="Gérer les avis" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EBF5FB;strokeColor=#2E86C1;" vertex="1" parent="feedbackPackage">
+                    <mxGeometry x="40" y="100" width="120" height="40" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="UC30" value="Calculer les statistiques" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EBF5FB;strokeColor=#2E86C1;" vertex="1" parent="feedbackPackage">
+                    <mxGeometry x="40" y="160" width="120" height="40" as="geometry"/>
+                </mxCell>
+
+                <!-- Package: Communication -->
+                <mxCell id="commsPackage" value="Communication" style="swimlane;whiteSpace=wrap;html=1;fillColor=#D1ECF1;strokeColor=#17A2B8;" vertex="1" parent="system">
+                    <mxGeometry x="200" y="380" width="300" height="200" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="UC8" value="Gérer la messagerie" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EBF5FB;strokeColor=#2E86C1;" vertex="1" parent="commsPackage">
+                    <mxGeometry x="40" y="40" width="120" height="40" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="UC31" value="Envoyer des notifications" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EBF5FB;strokeColor=#2E86C1;" vertex="1" parent="commsPackage">
+                    <mxGeometry x="40" y="100" width="120" height="40" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="UC32" value="Gérer les rappels" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EBF5FB;strokeColor=#2E86C1;" vertex="1" parent="commsPackage">
+                    <mxGeometry x="40" y="160" width="120" height="40" as="geometry"/>
+                </mxCell>
+
+                <!-- Package: Gestion Mentor -->
+                <mxCell id="mentorMgmtPackage" value="Gestion Mentor" style="swimlane;whiteSpace=wrap;html=1;fillColor=#E8EAF6;strokeColor=#3F51B5;" vertex="1" parent="system">
+                    <mxGeometry x="550" y="380" width="300" height="200" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="UC9" value="Compléter le profil mentor" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EBF5FB;strokeColor=#2E86C1;" vertex="1" parent="mentorMgmtPackage">
+                    <mxGeometry x="40" y="40" width="120" height="40" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="UC10" value="Configurer disponibilités" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EBF5FB;strokeColor=#2E86C1;" vertex="1" parent="mentorMgmtPackage">
+                    <mxGeometry x="40" y="100" width="120" height="40" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="UC11" value="Valider les réservations" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EBF5FB;strokeColor=#2E86C1;" vertex="1" parent="mentorMgmtPackage">
+                    <mxGeometry x="40" y="160" width="120" height="40" as="geometry"/>
+                </mxCell>
+
+                <!-- Package: Processus de Validation -->
+                <mxCell id="validationPackage" value="Processus de Validation" style="swimlane;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#4CAF50;" vertex="1" parent="system">
+                    <mxGeometry x="900" y="380" width="300" height="200" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="UC14" value="Télécharger documents" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EBF5FB;strokeColor=#2E86C1;" vertex="1" parent="validationPackage">
+                    <mxGeometry x="40" y="40" width="120" height="40" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="UC15" value="Suivre statut validation" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EBF5FB;strokeColor=#2E86C1;" vertex="1" parent="validationPackage">
+                    <mxGeometry x="40" y="100" width="120" height="40" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="UC17" value="Valider profil mentor" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EBF5FB;strokeColor=#2E86C1;" vertex="1" parent="validationPackage">
+                    <mxGeometry x="40" y="160" width="120" height="40" as="geometry"/>
+                </mxCell>
+
+                <!-- Package: Administration Système -->
+                <mxCell id="adminPackage" value="Administration Système" style="swimlane;whiteSpace=wrap;html=1;fillColor=#FFEBEE;strokeColor=#F44336;" vertex="1" parent="system">
+                    <mxGeometry x="1250" y="380" width="300" height="200" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="UC18" value="Gérer les utilisateurs" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EBF5FB;strokeColor=#2E86C1;" vertex="1" parent="adminPackage">
+                    <mxGeometry x="40" y="40" width="120" height="40" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="UC19" value="Analyser métriques" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EBF5FB;strokeColor=#2E86C1;" vertex="1" parent="adminPackage">
+                    <mxGeometry x="40" y="100" width="120" height="40" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="UC20" value="Modérer le contenu" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EBF5FB;strokeColor=#2E86C1;" vertex="1" parent="adminPackage">
+                    <mxGeometry x="40" y="160" width="120" height="40" as="geometry"/>
+                </mxCell>
+
+                <!-- Package: Super Administration -->
+                <mxCell id="superAdminPackage" value="Super Administration" style="swimlane;whiteSpace=wrap;html=1;fillColor=#F3E5F5;strokeColor=#9C27B0;" vertex="1" parent="system">
+                    <mxGeometry x="200" y="640" width="300" height="200" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="UC21" value="Gérer administrateurs" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EBF5FB;strokeColor=#2E86C1;" vertex="1" parent="superAdminPackage">
+                    <mxGeometry x="40" y="40" width="120" height="40" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="UC22" value="Configurer système" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EBF5FB;strokeColor=#2E86C1;" vertex="1" parent="superAdminPackage">
+                    <mxGeometry x="40" y="100" width="120" height="40" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="UC37" value="Auditer le système" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EBF5FB;strokeColor=#2E86C1;" vertex="1" parent="superAdminPackage">
+                    <mxGeometry x="40" y="160" width="120" height="40" as="geometry"/>
+                </mxCell>
+
+                <!-- Connexions Étudiant -->
+                <mxCell id="conn1" value="" style="endArrow=classic;html=1;rounded=0;entryX=0;entryY=0.5;exitX=1;exitY=0.5;strokeColor=#28A745;strokeWidth=2;" edge="1" parent="1" source="student" target="UC1">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="140" y="250" as="sourcePoint"/>
+                        <mxPoint x="190" y="200" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+
+                <mxCell id="conn2" value="" style="endArrow=classic;html=1;rounded=0;entryX=0;entryY=0.5;exitX=1;exitY=0.5;strokeColor=#28A745;strokeWidth=2;" edge="1" parent="1" source="student" target="UC2">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="140" y="250" as="sourcePoint"/>
+                        <mxPoint x="190" y="200" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+
+                <mxCell id="conn3" value="" style="endArrow=classic;html=1;rounded=0;entryX=0;entryY=0.5;exitX=1;exitY=0.5;strokeColor=#28A745;strokeWidth=2;" edge="1" parent="1" source="student" target="UC3">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="140" y="250" as="sourcePoint"/>
+                        <mxPoint x="190" y="200" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+
+                <mxCell id="conn4" value="" style="endArrow=classic;html=1;rounded=0;entryX=0;entryY=0.5;exitX=1;exitY=0.5;strokeColor=#28A745;strokeWidth=2;" edge="1" parent="1" source="student" target="UC4">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="140" y="250" as="sourcePoint"/>
+                        <mxPoint x="190" y="200" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+
+                <mxCell id="conn5" value="" style="endArrow=classic;html=1;rounded=0;entryX=0;entryY=0.5;exitX=1;exitY=0.5;strokeColor=#28A745;strokeWidth=2;" edge="1" parent="1" source="student" target="UC5">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="140" y="250" as="sourcePoint"/>
+                        <mxPoint x="190" y="200" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+
+                <mxCell id="conn6" value="" style="endArrow=classic;html=1;rounded=0;entryX=0;entryY=0.5;exitX=1;exitY=0.5;strokeColor=#28A745;strokeWidth=2;" edge="1" parent="1" source="student" target="UC6">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="140" y="250" as="sourcePoint"/>
+                        <mxPoint x="190" y="200" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+
+                <mxCell id="conn7" value="" style="endArrow=classic;html=1;rounded=0;entryX=0;entryY=0.5;exitX=1;exitY=0.5;strokeColor=#28A745;strokeWidth=2;" edge="1" parent="1" source="student" target="UC7">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="140" y="250" as="sourcePoint"/>
+                        <mxPoint x="190" y="200" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+
+                <mxCell id="conn8" value="" style="endArrow=classic;html=1;rounded=0;entryX=0;entryY=0.5;exitX=1;exitY=0.5;strokeColor=#28A745;strokeWidth=2;" edge="1" parent="1" source="student" target="UC8">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="140" y="250" as="sourcePoint"/>
+                        <mxPoint x="190" y="200" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+
+                <!-- Connexions Mentor -->
+                <mxCell id="conn9" value="" style="endArrow=classic;html=1;rounded=0;entryX=0;entryY=0.5;exitX=1;exitY=0.5;strokeColor=#007BFF;strokeWidth=2;" edge="1" parent="1" source="mentor" target="UC2">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="140" y="450" as="sourcePoint"/>
+                        <mxPoint x="190" y="400" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+
+                <mxCell id="conn10" value="" style="endArrow=classic;html=1;rounded=0;entryX=0;entryY=0.5;exitX=1;exitY=0.5;strokeColor=#007BFF;strokeWidth=2;" edge="1" parent="1" source="mentor" target="UC3">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="140" y="450" as="sourcePoint"/>
+                        <mxPoint x="190" y="400" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+
+                <mxCell id="conn11" value="" style="endArrow=classic;html=1;rounded=0;entryX=0;entryY=0.5;exitX=1;exitY=0.5;strokeColor=#007BFF;strokeWidth=2;" edge="1" parent="1" source="mentor" target="UC9">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="140" y="450" as="sourcePoint"/>
+                        <mxPoint x="190" y="400" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+
+                <mxCell id="conn12" value="" style="endArrow=classic;html=1;rounded=0;entryX=0;entryY=0.5;exitX=1;exitY=0.5;strokeColor=#007BFF;strokeWidth=2;" edge="1" parent="1" source="mentor" target="UC10">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="140" y="450" as="sourcePoint"/>
+                        <mxPoint x="190" y="400" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+
+                <mxCell id="conn13" value="" style="endArrow=classic;html=1;rounded=0;entryX=0;entryY=0.5;exitX=1;exitY=0.5;strokeColor=#007BFF;strokeWidth=2;" edge="1" parent="1" source="mentor" target="UC11">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="140" y="450" as="sourcePoint"/>
+                        <mxPoint x="190" y="400" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+
+                <mxCell id="conn14" value="" style="endArrow=classic;html=1;rounded=0;entryX=0;entryY=0.5;exitX=1;exitY=0.5;strokeColor=#007BFF;strokeWidth=2;" edge="1" parent="1" source="mentor" target="UC13">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="140" y="450" as="sourcePoint"/>
+                        <mxPoint x="190" y="400" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+
+                <!-- Notes -->
+                <mxCell id="note1" value="&lt;b&gt;Processus d'inscription sécurisé&lt;/b&gt;&lt;br&gt;• Validation email obligatoire&lt;br&gt;• Chiffrement des données&lt;br&gt;• Consentement RGPD" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=fill;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="1">
+                    <mxGeometry x="400" y="350" width="180" height="80" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="note2" value="&lt;b&gt;Système de réservation intelligent&lt;/b&gt;&lt;br&gt;• Vérification conflits&lt;br&gt;• Confirmations automatiques&lt;br&gt;• Rappels proactifs" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=fill;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="1">
+                    <mxGeometry x="750" y="350" width="180" height="80" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="note3" value="&lt;b&gt;Workflow validation structuré&lt;/b&gt;&lt;br&gt;• Checklist documentaire&lt;br&gt;• Analyse de cohérence&lt;br&gt;• Historique décision" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=fill;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="1">
+                    <mxGeometry x="1100" y="600" width="180" height="80" as="geometry"/>
+                </mxCell>
+
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

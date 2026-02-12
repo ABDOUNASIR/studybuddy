@@ -1,0 +1,3 @@
+# Redirection pour atipik-tv
+RewriteEngine On
+RewriteRule ^atipik-tv/?$ Otv/OpenTV/index.php [L,R=301]

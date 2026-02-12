@@ -1,0 +1,9 @@
+RewriteEngine On
+
+# Redirection vers PHP si le fichier n'existe pas
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ $1.php [L,QSA]
+
+# Protection des dossiers sensibles
+RewriteRule ^(controllers|models|config|views) - [F,L]

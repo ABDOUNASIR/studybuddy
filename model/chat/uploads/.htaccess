@@ -1,0 +1,19 @@
+# Autoriser l'accès aux fichiers
+<FilesMatch "\.(jpg|jpeg|png|gif|webp|pdf|doc|docx|xls|xlsx|ppt|pptx|txt|mp3|wav|ogg|mp4|webm|zip|rar)$">
+    Require all granted
+</FilesMatch>
+
+# Empêcher l'exécution de PHP dans le dossier uploads
+<FilesMatch "\.(php|php5|php7|phtml)$">
+    Require all denied
+</FilesMatch>
+
+# Limiter la taille des uploads
+php_value upload_max_filesize 100M
+php_value post_max_size 100M
+php_value max_execution_time 300
+php_value max_input_time 300
+
+# Protection contre les fichiers malveillants
+# SetEnvIfNoCase User-Agent ".*(libwww-perl|wget|curl|scan|python|nikto|winhttp|clshttp|httrack|webscarab|binlar|grab|harvest|attack|sucker|reaper|ezooms|moget|masche|zmeu|borg).*" block_bad_bots
+# Deny from env=block_bad_bots

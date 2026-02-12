@@ -1,0 +1,16 @@
+[2026-01-03 18:10:01] user_id=365610281 action=list error=SQLSTATE[HY093]: Invalid parameter number
+Trace:
+#0 C:\wamp64\www\studybuddy\model\student\StudentFavoritesModel.php(47): PDOStatement->execute()
+#1 C:\wamp64\www\studybuddy\model\student\api_favorite.php(26): StudentFavoritesModel->getFavorites(365610281, Array)
+#2 {main}
+Payload:
+
+
+[2026-01-03 18:10:25] user_id=365610281 action=list error=SQLSTATE[HY093]: Invalid parameter number
+Trace:
+#0 C:\wamp64\www\studybuddy\model\student\StudentFavoritesModel.php(47): PDOStatement->execute()
+#1 C:\wamp64\www\studybuddy\model\student\api_favorite.php(26): StudentFavoritesModel->getFavorites(365610281, Array)
+#2 {main}
+Payload:
+
+

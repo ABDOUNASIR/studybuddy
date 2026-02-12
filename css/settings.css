@@ -1,0 +1,135 @@
+/* Thèmes */
+.theme-1 {
+    --primary-50: #eff6ff;
+    --primary-100: #dbeafe;
+    --primary-500: #3b82f6;
+    --primary-600: #2563eb;
+}
+
+.theme-2 {
+    --primary-50: #1e293b;
+    --primary-100: #334155;
+    --primary-500: #60a5fa;
+    --primary-600: #93c5fd;
+}
+
+.theme-3 {
+    --primary-50: #fef3c7;
+    --primary-100: #fde68a;
+    --primary-500: #f59e0b;
+    --primary-600: #d97706;
+}
+
+.theme-4 {
+    --primary-50: #f0f9ff;
+    --primary-100: #e0f2fe;
+    --primary-500: #0ea5e9;
+    --primary-600: #0284c7;
+}
+
+/* Animations */
+.animate-slide-in {
+    animation: slideIn 0.3s ease-out;
+}
+
+.animate-slide-out {
+    animation: slideOut 0.3s ease-in forwards;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOut {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
+
+/* Mode contraste élevé */
+.high-contrast {
+    --gray-50: #ffffff;
+    --gray-100: #f0f0f0;
+    --gray-700: #333333;
+    --gray-800: #222222;
+    --gray-900: #111111;
+    filter: contrast(1.2);
+}
+
+/* Réduction des animations */
+.reduce-motion * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+}
+
+/* Taille de police */
+html {
+    font-size: 16px;
+}
+
+html.font-small {
+    font-size: 14px;
+}
+
+html.font-medium {
+    font-size: 16px;
+}
+
+html.font-large {
+    font-size: 18px;
+}
+
+/* Ajustements pour le mode compact */
+.compact-mode .p-4 {
+    padding: 0.75rem !important;
+}
+
+.compact-mode .p-6 {
+    padding: 1rem !important;
+}
+
+.compact-mode .space-y-6 > * + * {
+    margin-top: 1rem !important;
+}
+
+.compact-mode .text-lg {
+    font-size: 1rem !important;
+}
+
+.compact-mode .text-xl {
+    font-size: 1.125rem !important;
+}
+
+/* Prévisualisation du thème */
+.theme-preview.theme-1 {
+    background-color: #f3f4f6;
+    border-color: #e5e7eb;
+}
+
+.theme-preview.theme-2 {
+    background-color: #1f2937;
+    border-color: #374151;
+}
+
+.theme-preview.theme-3 {
+    background-color: #fef3c7;
+    border-color: #fde68a;
+}
+
+.theme-preview.theme-4 {
+    background-color: #f0f9ff;
+    border-color: #e0f2fe;
+}

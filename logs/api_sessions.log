@@ -1,0 +1,6 @@
+[2026-01-03 14:40:47] REQUEST method=POST uri=/studybuddy/model/session/api_sessions.php
+[2026-01-03 14:40:47] RAW POST: {"action":"create","mentor_id":"353647813","subject":"Anglais","session_date":null,"start_time":"10:30:00","end_time":"12:31:00","duration_minutes":121,"modality":"online","student_notes":"svp besoin d'aide en programmation"}
+[2026-01-03 14:40:47] CREATE missing fields: {"action":"create","mentor_id":"353647813","subject":"Anglais","session_date":null,"start_time":"10:30:00","end_time":"12:31:00","duration_minutes":121,"modality":"online","student_notes":"svp besoin d'aide en programmation"}
+[2026-01-03 14:41:03] REQUEST method=POST uri=/studybuddy/model/session/api_sessions.php
+[2026-01-03 14:41:03] RAW POST: {"action":"create","mentor_id":"353647813","subject":"Informatique","session_date":null,"start_time":"10:30:00","end_time":"12:31:00","duration_minutes":121,"modality":"online","student_notes":"svp"}
+[2026-01-03 14:41:03] CREATE missing fields: {"action":"create","mentor_id":"353647813","subject":"Informatique","session_date":null,"start_time":"10:30:00","end_time":"12:31:00","duration_minutes":121,"modality":"online","student_notes":"svp"}

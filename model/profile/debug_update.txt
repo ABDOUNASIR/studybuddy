@@ -1,0 +1,32 @@
+--- DÉBUT REQUÊTE ---
+[07:01:22] User ID: 353647813
+[07:01:22] JSON Reçu brut : {"first_name":"Aurluce","last_name":"Feudjio","phone":"237698032857","date_of_birth":"","city":"Bafoussam","country":"Cameroon","student_id":"num","university":"IUT FOTSO VICTOR DE BANDJOUN","field_of_study":"info","year_of_study":"3","bio":"ras"}
+[07:01:22] Données prêtes pour SQL : 
+[07:01:22] Array
+(
+    [first_name] => Aurluce
+    [last_name] => Feudjio
+    [phone] => 237698032857
+    [university] => IUT FOTSO VICTOR DE BANDJOUN
+    [field_of_study] => info
+    [bio] => ras
+    [city] => Bafoussam
+    [country] => Cameroon
+)
+
+[07:01:22] SQL : UPDATE users SET first_name = :first_name, last_name = :last_name, phone = :phone, university = :university, field_of_study = :field_of_study, bio = :bio, city = :city, country = :country, updated_at = NOW() WHERE id = :id
+[07:01:22] Params : 
+[07:01:22] Array
+(
+    [:first_name] => Aurluce
+    [:last_name] => Feudjio
+    [:phone] => 237698032857
+    [:university] => IUT FOTSO VICTOR DE BANDJOUN
+    [:field_of_study] => info
+    [:bio] => ras
+    [:city] => Bafoussam
+    [:country] => Cameroon
+    [:id] => 353647813
+)
+
+[07:01:22] Exécution SQL réussie.

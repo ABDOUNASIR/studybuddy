@@ -1,0 +1,5 @@
+RewriteEngine On
+
+# Rediriger les URLs sans extension vers les fichiers .php
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^([^/.]+)$ $1.php [L]

@@ -1,0 +1,318 @@
+[2026-01-03 10:12:53] Exception: Call to undefined function getDatabaseConnection() in C:\wamp64\www\studybuddy\model\chat\ChatController.php on line 10
+Stack: #0 C:\wamp64\www\studybuddy\model\chat\api.php(111): ChatController->__construct()
+#1 {main}
+
+[2026-01-03 10:13:23] Exception: Call to undefined method ChatController::getUserConversations() in C:\wamp64\www\studybuddy\model\chat\api.php on line 230
+Stack: #0 C:\wamp64\www\studybuddy\model\chat\api.php(119): handleGetConversations(Object(ChatController), 353647813)
+#1 {main}
+
+[2026-01-03 10:13:53] Exception: Call to undefined method ChatController::getUserConversations() in C:\wamp64\www\studybuddy\model\chat\api.php on line 230
+Stack: #0 C:\wamp64\www\studybuddy\model\chat\api.php(119): handleGetConversations(Object(ChatController), 353647813)
+#1 {main}
+
+[2026-01-03 10:14:23] Exception: Call to undefined method ChatController::getUserConversations() in C:\wamp64\www\studybuddy\model\chat\api.php on line 230
+Stack: #0 C:\wamp64\www\studybuddy\model\chat\api.php(119): handleGetConversations(Object(ChatController), 353647813)
+#1 {main}
+
+[2026-01-03 10:14:53] Exception: Call to undefined method ChatController::getUserConversations() in C:\wamp64\www\studybuddy\model\chat\api.php on line 230
+Stack: #0 C:\wamp64\www\studybuddy\model\chat\api.php(119): handleGetConversations(Object(ChatController), 353647813)
+#1 {main}
+
+[2026-01-03 10:15:18] Exception: Call to undefined method ChatController::getUserConversations() in C:\wamp64\www\studybuddy\model\chat\api.php on line 230
+Stack: #0 C:\wamp64\www\studybuddy\model\chat\api.php(119): handleGetConversations(Object(ChatController), 353647813)
+#1 {main}
+
+[2026-01-03 10:15:35] Exception: Call to undefined method ChatController::getUserConversations() in C:\wamp64\www\studybuddy\model\chat\api.php on line 230
+Stack: #0 C:\wamp64\www\studybuddy\model\chat\api.php(119): handleGetConversations(Object(ChatController), 353647813)
+#1 {main}
+
+[2026-01-03 10:16:06] Exception: Call to undefined method ChatController::getUserConversations() in C:\wamp64\www\studybuddy\model\chat\api.php on line 230
+Stack: #0 C:\wamp64\www\studybuddy\model\chat\api.php(119): handleGetConversations(Object(ChatController), 353647813)
+#1 {main}
+
+[2026-01-03 10:16:36] Exception: Call to undefined method ChatController::getUserConversations() in C:\wamp64\www\studybuddy\model\chat\api.php on line 230
+Stack: #0 C:\wamp64\www\studybuddy\model\chat\api.php(119): handleGetConversations(Object(ChatController), 353647813)
+#1 {main}
+
+[2026-01-03 10:17:06] Exception: Call to undefined method ChatController::getUserConversations() in C:\wamp64\www\studybuddy\model\chat\api.php on line 230
+Stack: #0 C:\wamp64\www\studybuddy\model\chat\api.php(119): handleGetConversations(Object(ChatController), 353647813)
+#1 {main}
+
+[2026-01-03 10:17:19] Exception: Call to undefined method ChatController::getUserConversations() in C:\wamp64\www\studybuddy\model\chat\api.php on line 230
+Stack: #0 C:\wamp64\www\studybuddy\model\chat\api.php(119): handleGetConversations(Object(ChatController), 353647813)
+#1 {main}
+
+[2026-01-03 10:17:24] Exception: Call to private method ChatController::searchUsers() from global scope in C:\wamp64\www\studybuddy\model\chat\api.php on line 544
+Stack: #0 C:\wamp64\www\studybuddy\model\chat\api.php(161): handleSearchUsers(Object(ChatController), 353647813)
+#1 {main}
+
+[2026-01-03 10:17:39] Exception: Call to undefined method ChatController::getUserConversations() in C:\wamp64\www\studybuddy\model\chat\api.php on line 230
+Stack: #0 C:\wamp64\www\studybuddy\model\chat\api.php(119): handleGetConversations(Object(ChatController), 353647813)
+#1 {main}
+
+[2026-01-03 10:17:46] Exception: Call to undefined method ChatController::getUserConversations() in C:\wamp64\www\studybuddy\model\chat\api.php on line 230
+Stack: #0 C:\wamp64\www\studybuddy\model\chat\api.php(119): handleGetConversations(Object(ChatController), 353647813)
+#1 {main}
+
+[2026-01-03 10:17:49] Exception: Call to private method ChatController::searchUsers() from global scope in C:\wamp64\www\studybuddy\model\chat\api.php on line 544
+Stack: #0 C:\wamp64\www\studybuddy\model\chat\api.php(161): handleSearchUsers(Object(ChatController), 353647813)
+#1 {main}
+
+[2026-01-03 10:17:51] Exception: Call to private method ChatController::searchUsers() from global scope in C:\wamp64\www\studybuddy\model\chat\api.php on line 544
+Stack: #0 C:\wamp64\www\studybuddy\model\chat\api.php(161): handleSearchUsers(Object(ChatController), 353647813)
+#1 {main}
+
+[2026-01-03 10:17:52] Exception: Call to private method ChatController::searchUsers() from global scope in C:\wamp64\www\studybuddy\model\chat\api.php on line 544
+Stack: #0 C:\wamp64\www\studybuddy\model\chat\api.php(161): handleSearchUsers(Object(ChatController), 353647813)
+#1 {main}
+
+[2026-01-03 10:18:17] Exception: Call to undefined method ChatController::getUserConversations() in C:\wamp64\www\studybuddy\model\chat\api.php on line 230
+Stack: #0 C:\wamp64\www\studybuddy\model\chat\api.php(119): handleGetConversations(Object(ChatController), 353647813)
+#1 {main}
+
+[2026-01-03 10:18:47] Exception: Call to undefined method ChatController::getUserConversations() in C:\wamp64\www\studybuddy\model\chat\api.php on line 230
+Stack: #0 C:\wamp64\www\studybuddy\model\chat\api.php(119): handleGetConversations(Object(ChatController), 353647813)
+#1 {main}
+
+[2026-01-03 10:19:17] Exception: Call to undefined method ChatController::getUserConversations() in C:\wamp64\www\studybuddy\model\chat\api.php on line 230
+Stack: #0 C:\wamp64\www\studybuddy\model\chat\api.php(119): handleGetConversations(Object(ChatController), 353647813)
+#1 {main}
+
+[2026-01-03 10:19:47] Exception: Call to undefined method ChatController::getUserConversations() in C:\wamp64\www\studybuddy\model\chat\api.php on line 230
+Stack: #0 C:\wamp64\www\studybuddy\model\chat\api.php(119): handleGetConversations(Object(ChatController), 353647813)
+#1 {main}
+
+[2026-01-03 10:20:17] Exception: Call to undefined method ChatController::getUserConversations() in C:\wamp64\www\studybuddy\model\chat\api.php on line 230
+Stack: #0 C:\wamp64\www\studybuddy\model\chat\api.php(119): handleGetConversations(Object(ChatController), 353647813)
+#1 {main}
+
+[2026-01-03 10:20:47] Exception: Call to undefined method ChatController::getUserConversations() in C:\wamp64\www\studybuddy\model\chat\api.php on line 230
+Stack: #0 C:\wamp64\www\studybuddy\model\chat\api.php(119): handleGetConversations(Object(ChatController), 353647813)
+#1 {main}
+
+[2026-01-03 10:21:17] Exception: Call to undefined method ChatController::getUserConversations() in C:\wamp64\www\studybuddy\model\chat\api.php on line 230
+Stack: #0 C:\wamp64\www\studybuddy\model\chat\api.php(119): handleGetConversations(Object(ChatController), 353647813)
+#1 {main}
+
+[2026-01-03 11:00:28] Exception: The number of elements in the type definition string must match the number of bind variables in C:\wamp64\www\studybuddy\model\chat\Chat.php on line 340
+Stack: #0 C:\wamp64\www\studybuddy\model\chat\Chat.php(340): mysqli_stmt->bind_param('sii', 'hi', 1, 1, 353647813)
+#1 C:\wamp64\www\studybuddy\model\chat\Chat.php(169): Chat->createMessageNotifications(1, 353647813, 'hi')
+#2 C:\wamp64\www\studybuddy\model\chat\ChatController.php(248): Chat->sendMessage(1, 353647813, 'hi', 'text', NULL)
+#3 C:\wamp64\www\studybuddy\model\chat\ChatController.php(62): ChatController->sendMessage(353647813, Array, Array)
+#4 C:\wamp64\www\studybuddy\model\chat\api.php(119): ChatController->handleRequest('send_message', Array, Array)
+#5 {main}
+
+[2026-01-03 11:00:28] Exception: The number of elements in the type definition string must match the number of bind variables in C:\wamp64\www\studybuddy\model\chat\Chat.php on line 340
+Stack: #0 C:\wamp64\www\studybuddy\model\chat\Chat.php(340): mysqli_stmt->bind_param('sii', 'hi', 1, 1, 353647813)
+#1 C:\wamp64\www\studybuddy\model\chat\Chat.php(169): Chat->createMessageNotifications(1, 353647813, 'hi')
+#2 C:\wamp64\www\studybuddy\model\chat\ChatController.php(248): Chat->sendMessage(1, 353647813, 'hi', 'text', NULL)
+#3 C:\wamp64\www\studybuddy\model\chat\ChatController.php(62): ChatController->sendMessage(353647813, Array, Array)
+#4 C:\wamp64\www\studybuddy\model\chat\api.php(119): ChatController->handleRequest('send_message', Array, Array)
+#5 {main}
+
+[2026-01-03 11:00:37] Exception: The number of elements in the type definition string must match the number of bind variables in C:\wamp64\www\studybuddy\model\chat\Chat.php on line 340
+Stack: #0 C:\wamp64\www\studybuddy\model\chat\Chat.php(340): mysqli_stmt->bind_param('sii', 'Message vocal', 1, 1, 353647813)
+#1 C:\wamp64\www\studybuddy\model\chat\Chat.php(169): Chat->createMessageNotifications(1, 353647813, 'Message vocal')
+#2 C:\wamp64\www\studybuddy\model\chat\ChatController.php(248): Chat->sendMessage(1, 353647813, 'Message vocal', 'text', NULL)
+#3 C:\wamp64\www\studybuddy\model\chat\ChatController.php(62): ChatController->sendMessage(353647813, Array, Array)
+#4 C:\wamp64\www\studybuddy\model\chat\api.php(119): ChatController->handleRequest('send_message', Array, Array)
+#5 {main}
+
+[2026-01-03 11:00:51] Exception: The number of elements in the type definition string must match the number of bind variables in C:\wamp64\www\studybuddy\model\chat\Chat.php on line 340
+Stack: #0 C:\wamp64\www\studybuddy\model\chat\Chat.php(340): mysqli_stmt->bind_param('sii', 'Message vocal', 1, 1, 353647813)
+#1 C:\wamp64\www\studybuddy\model\chat\Chat.php(169): Chat->createMessageNotifications(1, 353647813, 'Message vocal')
+#2 C:\wamp64\www\studybuddy\model\chat\ChatController.php(248): Chat->sendMessage(1, 353647813, 'Message vocal', 'text', NULL)
+#3 C:\wamp64\www\studybuddy\model\chat\ChatController.php(62): ChatController->sendMessage(353647813, Array, Array)
+#4 C:\wamp64\www\studybuddy\model\chat\api.php(119): ChatController->handleRequest('send_message', Array, Array)
+#5 {main}
+
+[2026-01-03 11:00:57] Exception: The number of elements in the type definition string must match the number of bind variables in C:\wamp64\www\studybuddy\model\chat\Chat.php on line 340
+Stack: #0 C:\wamp64\www\studybuddy\model\chat\Chat.php(340): mysqli_stmt->bind_param('sii', 'Message vocal', 1, 1, 353647813)
+#1 C:\wamp64\www\studybuddy\model\chat\Chat.php(169): Chat->createMessageNotifications(1, 353647813, 'Message vocal')
+#2 C:\wamp64\www\studybuddy\model\chat\ChatController.php(248): Chat->sendMessage(1, 353647813, 'Message vocal', 'text', NULL)
+#3 C:\wamp64\www\studybuddy\model\chat\ChatController.php(62): ChatController->sendMessage(353647813, Array, Array)
+#4 C:\wamp64\www\studybuddy\model\chat\api.php(119): ChatController->handleRequest('send_message', Array, Array)
+#5 {main}
+
+[2026-01-03 11:00:58] Exception: The number of elements in the type definition string must match the number of bind variables in C:\wamp64\www\studybuddy\model\chat\Chat.php on line 340
+Stack: #0 C:\wamp64\www\studybuddy\model\chat\Chat.php(340): mysqli_stmt->bind_param('sii', 'Message vocal', 1, 1, 353647813)
+#1 C:\wamp64\www\studybuddy\model\chat\Chat.php(169): Chat->createMessageNotifications(1, 353647813, 'Message vocal')
+#2 C:\wamp64\www\studybuddy\model\chat\ChatController.php(248): Chat->sendMessage(1, 353647813, 'Message vocal', 'text', NULL)
+#3 C:\wamp64\www\studybuddy\model\chat\ChatController.php(62): ChatController->sendMessage(353647813, Array, Array)
+#4 C:\wamp64\www\studybuddy\model\chat\api.php(119): ChatController->handleRequest('send_message', Array, Array)
+#5 {main}
+
+[2026-01-03 11:01:41] Exception: The number of elements in the type definition string must match the number of bind variables in C:\wamp64\www\studybuddy\model\chat\Chat.php on line 340
+Stack: #0 C:\wamp64\www\studybuddy\model\chat\Chat.php(340): mysqli_stmt->bind_param('sii', '', 1, 1, 353647813)
+#1 C:\wamp64\www\studybuddy\model\chat\Chat.php(169): Chat->createMessageNotifications(1, 353647813, '')
+#2 C:\wamp64\www\studybuddy\model\chat\ChatController.php(248): Chat->sendMessage(1, 353647813, '', 'text', NULL)
+#3 C:\wamp64\www\studybuddy\model\chat\ChatController.php(62): ChatController->sendMessage(353647813, Array, Array)
+#4 C:\wamp64\www\studybuddy\model\chat\api.php(119): ChatController->handleRequest('send_message', Array, Array)
+#5 {main}
+
+[2026-01-03 11:01:41] Exception: The number of elements in the type definition string must match the number of bind variables in C:\wamp64\www\studybuddy\model\chat\Chat.php on line 340
+Stack: #0 C:\wamp64\www\studybuddy\model\chat\Chat.php(340): mysqli_stmt->bind_param('sii', '', 1, 1, 353647813)
+#1 C:\wamp64\www\studybuddy\model\chat\Chat.php(169): Chat->createMessageNotifications(1, 353647813, '')
+#2 C:\wamp64\www\studybuddy\model\chat\ChatController.php(248): Chat->sendMessage(1, 353647813, '', 'text', NULL)
+#3 C:\wamp64\www\studybuddy\model\chat\ChatController.php(62): ChatController->sendMessage(353647813, Array, Array)
+#4 C:\wamp64\www\studybuddy\model\chat\api.php(119): ChatController->handleRequest('send_message', Array, Array)
+#5 {main}
+
+[2026-01-03 11:01:43] Exception: The number of elements in the type definition string must match the number of bind variables in C:\wamp64\www\studybuddy\model\chat\Chat.php on line 340
+Stack: #0 C:\wamp64\www\studybuddy\model\chat\Chat.php(340): mysqli_stmt->bind_param('sii', 'Message vocal', 1, 1, 353647813)
+#1 C:\wamp64\www\studybuddy\model\chat\Chat.php(169): Chat->createMessageNotifications(1, 353647813, 'Message vocal')
+#2 C:\wamp64\www\studybuddy\model\chat\ChatController.php(248): Chat->sendMessage(1, 353647813, 'Message vocal', 'text', NULL)
+#3 C:\wamp64\www\studybuddy\model\chat\ChatController.php(62): ChatController->sendMessage(353647813, Array, Array)
+#4 C:\wamp64\www\studybuddy\model\chat\api.php(119): ChatController->handleRequest('send_message', Array, Array)
+#5 {main}
+
+[2026-01-03 11:01:50] Exception: The number of elements in the type definition string must match the number of bind variables in C:\wamp64\www\studybuddy\model\chat\Chat.php on line 340
+Stack: #0 C:\wamp64\www\studybuddy\model\chat\Chat.php(340): mysqli_stmt->bind_param('sii', '', 1, 1, 353647813)
+#1 C:\wamp64\www\studybuddy\model\chat\Chat.php(169): Chat->createMessageNotifications(1, 353647813, '')
+#2 C:\wamp64\www\studybuddy\model\chat\ChatController.php(248): Chat->sendMessage(1, 353647813, '', 'text', NULL)
+#3 C:\wamp64\www\studybuddy\model\chat\ChatController.php(62): ChatController->sendMessage(353647813, Array, Array)
+#4 C:\wamp64\www\studybuddy\model\chat\api.php(119): ChatController->handleRequest('send_message', Array, Array)
+#5 {main}
+
+[2026-01-03 11:01:50] Exception: The number of elements in the type definition string must match the number of bind variables in C:\wamp64\www\studybuddy\model\chat\Chat.php on line 340
+Stack: #0 C:\wamp64\www\studybuddy\model\chat\Chat.php(340): mysqli_stmt->bind_param('sii', '', 1, 1, 353647813)
+#1 C:\wamp64\www\studybuddy\model\chat\Chat.php(169): Chat->createMessageNotifications(1, 353647813, '')
+#2 C:\wamp64\www\studybuddy\model\chat\ChatController.php(248): Chat->sendMessage(1, 353647813, '', 'text', NULL)
+#3 C:\wamp64\www\studybuddy\model\chat\ChatController.php(62): ChatController->sendMessage(353647813, Array, Array)
+#4 C:\wamp64\www\studybuddy\model\chat\api.php(119): ChatController->handleRequest('send_message', Array, Array)
+#5 {main}
+
+[2026-01-03 11:02:10] Exception: The number of elements in the type definition string must match the number of bind variables in C:\wamp64\www\studybuddy\model\chat\Chat.php on line 340
+Stack: #0 C:\wamp64\www\studybuddy\model\chat\Chat.php(340): mysqli_stmt->bind_param('sii', '', 1, 1, 353647813)
+#1 C:\wamp64\www\studybuddy\model\chat\Chat.php(169): Chat->createMessageNotifications(1, 353647813, '')
+#2 C:\wamp64\www\studybuddy\model\chat\ChatController.php(248): Chat->sendMessage(1, 353647813, '', 'text', NULL)
+#3 C:\wamp64\www\studybuddy\model\chat\ChatController.php(62): ChatController->sendMessage(353647813, Array, Array)
+#4 C:\wamp64\www\studybuddy\model\chat\api.php(119): ChatController->handleRequest('send_message', Array, Array)
+#5 {main}
+
+[2026-01-03 11:02:10] Exception: The number of elements in the type definition string must match the number of bind variables in C:\wamp64\www\studybuddy\model\chat\Chat.php on line 340
+Stack: #0 C:\wamp64\www\studybuddy\model\chat\Chat.php(340): mysqli_stmt->bind_param('sii', '', 1, 1, 353647813)
+#1 C:\wamp64\www\studybuddy\model\chat\Chat.php(169): Chat->createMessageNotifications(1, 353647813, '')
+#2 C:\wamp64\www\studybuddy\model\chat\ChatController.php(248): Chat->sendMessage(1, 353647813, '', 'text', NULL)
+#3 C:\wamp64\www\studybuddy\model\chat\ChatController.php(62): ChatController->sendMessage(353647813, Array, Array)
+#4 C:\wamp64\www\studybuddy\model\chat\api.php(119): ChatController->handleRequest('send_message', Array, Array)
+#5 {main}
+
+[2026-01-03 11:05:37] Exception: The number of elements in the type definition string must match the number of bind variables in C:\wamp64\www\studybuddy\model\chat\Chat.php on line 340
+Stack: #0 C:\wamp64\www\studybuddy\model\chat\Chat.php(340): mysqli_stmt->bind_param('sii', 'hi', 1, 1, 353647813)
+#1 C:\wamp64\www\studybuddy\model\chat\Chat.php(169): Chat->createMessageNotifications(1, 353647813, 'hi')
+#2 C:\wamp64\www\studybuddy\model\chat\ChatController.php(248): Chat->sendMessage(1, 353647813, 'hi', 'text', NULL)
+#3 C:\wamp64\www\studybuddy\model\chat\ChatController.php(62): ChatController->sendMessage(353647813, Array, Array)
+#4 C:\wamp64\www\studybuddy\model\chat\api.php(119): ChatController->handleRequest('send_message', Array, Array)
+#5 {main}
+
+[2026-01-03 11:05:37] Exception: The number of elements in the type definition string must match the number of bind variables in C:\wamp64\www\studybuddy\model\chat\Chat.php on line 340
+Stack: #0 C:\wamp64\www\studybuddy\model\chat\Chat.php(340): mysqli_stmt->bind_param('sii', 'hi', 1, 1, 353647813)
+#1 C:\wamp64\www\studybuddy\model\chat\Chat.php(169): Chat->createMessageNotifications(1, 353647813, 'hi')
+#2 C:\wamp64\www\studybuddy\model\chat\ChatController.php(248): Chat->sendMessage(1, 353647813, 'hi', 'text', NULL)
+#3 C:\wamp64\www\studybuddy\model\chat\ChatController.php(62): ChatController->sendMessage(353647813, Array, Array)
+#4 C:\wamp64\www\studybuddy\model\chat\api.php(119): ChatController->handleRequest('send_message', Array, Array)
+#5 {main}
+
+[2026-01-03 11:14:26] Exception: The number of elements in the type definition string must match the number of bind variables in C:\wamp64\www\studybuddy\model\chat\Chat.php on line 340
+Stack: #0 C:\wamp64\www\studybuddy\model\chat\Chat.php(340): mysqli_stmt->bind_param('sii', 'hi', 1, 1, 353647813)
+#1 C:\wamp64\www\studybuddy\model\chat\Chat.php(169): Chat->createMessageNotifications(1, 353647813, 'hi')
+#2 C:\wamp64\www\studybuddy\model\chat\ChatController.php(248): Chat->sendMessage(1, 353647813, 'hi', 'text', NULL)
+#3 C:\wamp64\www\studybuddy\model\chat\ChatController.php(62): ChatController->sendMessage(353647813, Array, Array)
+#4 C:\wamp64\www\studybuddy\model\chat\api.php(119): ChatController->handleRequest('send_message', Array, Array)
+#5 {main}
+
+[2026-01-03 11:14:35] Exception: The number of elements in the type definition string must match the number of bind variables in C:\wamp64\www\studybuddy\model\chat\Chat.php on line 340
+Stack: #0 C:\wamp64\www\studybuddy\model\chat\Chat.php(340): mysqli_stmt->bind_param('sii', 'yo', 1, 1, 353647813)
+#1 C:\wamp64\www\studybuddy\model\chat\Chat.php(169): Chat->createMessageNotifications(1, 353647813, 'yo')
+#2 C:\wamp64\www\studybuddy\model\chat\ChatController.php(248): Chat->sendMessage(1, 353647813, 'yo', 'text', NULL)
+#3 C:\wamp64\www\studybuddy\model\chat\ChatController.php(62): ChatController->sendMessage(353647813, Array, Array)
+#4 C:\wamp64\www\studybuddy\model\chat\api.php(119): ChatController->handleRequest('send_message', Array, Array)
+#5 {main}
+
+[2026-01-03 11:19:49] Exception: Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée in C:\wamp64\www\studybuddy\config\Database.php on line 18
+Stack: #0 C:\wamp64\www\studybuddy\config\Database.php(18): mysqli->__construct('localhost', 'root', Object(SensitiveParameterValue), 'studybuddy')
+#1 C:\wamp64\www\studybuddy\config\Database.php(14): Database->connect()
+#2 C:\wamp64\www\studybuddy\config\Database.php(34): Database->__construct()
+#3 C:\wamp64\www\studybuddy\model\chat\Chat.php(9): Database::getInstance()
+#4 C:\wamp64\www\studybuddy\model\chat\ChatController.php(11): Chat->__construct()
+#5 C:\wamp64\www\studybuddy\model\chat\api.php(112): ChatController->__construct()
+#6 {main}
+
+[2026-01-03 11:20:10] Exception: Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée in C:\wamp64\www\studybuddy\config\Database.php on line 18
+Stack: #0 C:\wamp64\www\studybuddy\config\Database.php(18): mysqli->__construct('localhost', 'root', Object(SensitiveParameterValue), 'studybuddy')
+#1 C:\wamp64\www\studybuddy\config\Database.php(14): Database->connect()
+#2 C:\wamp64\www\studybuddy\config\Database.php(34): Database->__construct()
+#3 C:\wamp64\www\studybuddy\model\chat\Chat.php(9): Database::getInstance()
+#4 C:\wamp64\www\studybuddy\model\chat\ChatController.php(11): Chat->__construct()
+#5 C:\wamp64\www\studybuddy\model\chat\api.php(112): ChatController->__construct()
+#6 {main}
+
+[2026-01-03 11:20:15] Exception: Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée in C:\wamp64\www\studybuddy\config\Database.php on line 18
+Stack: #0 C:\wamp64\www\studybuddy\config\Database.php(18): mysqli->__construct('localhost', 'root', Object(SensitiveParameterValue), 'studybuddy')
+#1 C:\wamp64\www\studybuddy\config\Database.php(14): Database->connect()
+#2 C:\wamp64\www\studybuddy\config\Database.php(34): Database->__construct()
+#3 C:\wamp64\www\studybuddy\model\chat\Chat.php(9): Database::getInstance()
+#4 C:\wamp64\www\studybuddy\model\chat\ChatController.php(11): Chat->__construct()
+#5 C:\wamp64\www\studybuddy\model\chat\api.php(112): ChatController->__construct()
+#6 {main}
+
+[2026-01-03 11:20:29] Exception: Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée in C:\wamp64\www\studybuddy\config\Database.php on line 18
+Stack: #0 C:\wamp64\www\studybuddy\config\Database.php(18): mysqli->__construct('localhost', 'root', Object(SensitiveParameterValue), 'studybuddy')
+#1 C:\wamp64\www\studybuddy\config\Database.php(14): Database->connect()
+#2 C:\wamp64\www\studybuddy\config\Database.php(34): Database->__construct()
+#3 C:\wamp64\www\studybuddy\model\chat\Chat.php(9): Database::getInstance()
+#4 C:\wamp64\www\studybuddy\model\chat\ChatController.php(11): Chat->__construct()
+#5 C:\wamp64\www\studybuddy\model\chat\api.php(112): ChatController->__construct()
+#6 {main}
+
+[2026-01-03 11:20:36] Exception: Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée in C:\wamp64\www\studybuddy\config\Database.php on line 18
+Stack: #0 C:\wamp64\www\studybuddy\config\Database.php(18): mysqli->__construct('localhost', 'root', Object(SensitiveParameterValue), 'studybuddy')
+#1 C:\wamp64\www\studybuddy\config\Database.php(14): Database->connect()
+#2 C:\wamp64\www\studybuddy\config\Database.php(34): Database->__construct()
+#3 C:\wamp64\www\studybuddy\model\chat\Chat.php(9): Database::getInstance()
+#4 C:\wamp64\www\studybuddy\model\chat\ChatController.php(11): Chat->__construct()
+#5 C:\wamp64\www\studybuddy\model\chat\api.php(112): ChatController->__construct()
+#6 {main}
+
+[2026-01-03 11:20:40] Exception: Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée in C:\wamp64\www\studybuddy\config\Database.php on line 18
+Stack: #0 C:\wamp64\www\studybuddy\config\Database.php(18): mysqli->__construct('localhost', 'root', Object(SensitiveParameterValue), 'studybuddy')
+#1 C:\wamp64\www\studybuddy\config\Database.php(14): Database->connect()
+#2 C:\wamp64\www\studybuddy\config\Database.php(34): Database->__construct()
+#3 C:\wamp64\www\studybuddy\model\chat\Chat.php(9): Database::getInstance()
+#4 C:\wamp64\www\studybuddy\model\chat\ChatController.php(11): Chat->__construct()
+#5 C:\wamp64\www\studybuddy\model\chat\api.php(112): ChatController->__construct()
+#6 {main}
+
+[2026-01-03 11:30:17] Exception: Call to undefined function getDatabaseConnection() in C:\wamp64\www\studybuddy\model\chat\ChatController.php on line 10
+Stack: #0 C:\wamp64\www\studybuddy\model\chat\api.php(112): ChatController->__construct()
+#1 {main}
+
+[2026-01-03 11:30:26] Exception: Call to undefined function getDatabaseConnection() in C:\wamp64\www\studybuddy\model\chat\ChatController.php on line 10
+Stack: #0 C:\wamp64\www\studybuddy\model\chat\api.php(112): ChatController->__construct()
+#1 {main}
+
+[2026-01-03 11:31:05] Exception: Call to undefined function getDatabaseConnection() in C:\wamp64\www\studybuddy\model\chat\ChatController.php on line 10
+Stack: #0 C:\wamp64\www\studybuddy\model\chat\api.php(112): ChatController->__construct()
+#1 {main}
+
+[2026-01-03 11:31:06] Exception: Call to undefined function getDatabaseConnection() in C:\wamp64\www\studybuddy\model\chat\ChatController.php on line 10
+Stack: #0 C:\wamp64\www\studybuddy\model\chat\api.php(112): ChatController->__construct()
+#1 {main}
+
+[2026-01-03 11:31:08] Exception: Call to undefined function getDatabaseConnection() in C:\wamp64\www\studybuddy\model\chat\ChatController.php on line 10
+Stack: #0 C:\wamp64\www\studybuddy\model\chat\api.php(112): ChatController->__construct()
+#1 {main}
+
+[2026-01-03 11:31:18] Exception: Call to undefined function getDatabaseConnection() in C:\wamp64\www\studybuddy\model\chat\ChatController.php on line 10
+Stack: #0 C:\wamp64\www\studybuddy\model\chat\api.php(112): ChatController->__construct()
+#1 {main}
+
+[2026-01-03 11:31:20] Exception: Call to undefined function getDatabaseConnection() in C:\wamp64\www\studybuddy\model\chat\ChatController.php on line 10
+Stack: #0 C:\wamp64\www\studybuddy\model\chat\api.php(112): ChatController->__construct()
+#1 {main}
+
+[2026-01-03 11:31:20] Exception: Call to undefined function getDatabaseConnection() in C:\wamp64\www\studybuddy\model\chat\ChatController.php on line 10
+Stack: #0 C:\wamp64\www\studybuddy\model\chat\api.php(112): ChatController->__construct()
+#1 {main}
+

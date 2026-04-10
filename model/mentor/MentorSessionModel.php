@@ -53,12 +53,12 @@ class MentorSessionPageModel {
 
     public function getConfirmedSessions($mentorId) {
         $sql = "SELECT b.id, u.first_name, u.last_name, s.name as subject, 
-                b.session_date, b.start_time, b.duration_minutes, b.modality, b.meeting_link,
-                b.objectives, b.student_notes
+                b.session_date, b.start_time, b.end_time, b.duration_minutes, b.modality, b.meeting_link,
+                b.objectives, b.student_notes, b.status
                 FROM bookings b
                 JOIN users u ON b.student_id = u.id
                 JOIN subjects s ON b.subject_id = s.id
-                WHERE b.mentor_id = ? AND b.status = 'confirmed' AND b.session_date >= CURDATE()
+                WHERE b.mentor_id = ? AND b.status IN ('confirmed', 'in_progress', 'completed') AND b.session_date >= CURDATE()
                 ORDER BY b.session_date ASC, b.start_time ASC";
         $stmt = $this->db->prepare($sql);
         $stmt->execute([$mentorId]);

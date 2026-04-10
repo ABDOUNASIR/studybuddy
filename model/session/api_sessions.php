@@ -155,6 +155,130 @@ $notif->sendToUser(
 
             echo json_encode(['success' => true]);
         }
+
+        // Confirmer que l'étudiant a assisté à la session (in_person)
+        if (($input['action'] ?? '') === 'confirm_in_person') {
+            $sessionId = $input['session_id'] ?? null;
+
+            if (!$sessionId) {
+                echo json_encode(['success' => false, 'error' => 'Session manquante']);
+                exit;
+            }
+
+            // Vérifier que la session appartient à l'étudiant et est in_progress
+            $bst = $db->prepare("SELECT id, mentor_id, duration_minutes FROM bookings WHERE id = ? AND student_id = ? AND status = 'in_progress' LIMIT 1");
+            $bst->execute([$sessionId, $userId]);
+            $booking = $bst->fetch(PDO::FETCH_ASSOC);
+
+            if (!$booking) {
+                echo json_encode(['success' => false, 'error' => 'Session non trouvée ou état invalide']);
+                exit;
+            }
+
+            $mentorId = $booking['mentor_id'];
+            $durationMinutes = $booking['duration_minutes'];
+            $durationHours = $durationMinutes / 60;
+
+            // Mettre à jour la session à 'completed'
+            $upd = $db->prepare("UPDATE bookings SET status = 'completed', completed_at = NOW() WHERE id = ?");
+            $upd->execute([$sessionId]);
+
+            // Mettre à jour les stats du mentor
+            $vst = $db->prepare("SELECT id FROM volunteer_stats WHERE user_id = ? LIMIT 1");
+            $vst->execute([$mentorId]);
+            $statsExists = $vst->fetch();
+
+            if ($statsExists) {
+                $vupd = $db->prepare("
+                    UPDATE volunteer_stats SET
+                        total_sessions = total_sessions + 1,
+                        total_hours = total_hours + ?,
+                        sessions_this_month = sessions_this_month + 1,
+                        hours_this_month = hours_this_month + ?,
+                        last_session_at = NOW(),
+                        updated_at = NOW()
+                    WHERE user_id = ?
+                ");
+                $vupd->execute([$durationHours, $durationHours, $mentorId]);
+            } else {
+                $vins = $db->prepare("
+                    INSERT INTO volunteer_stats 
+                    (user_id, total_sessions, total_hours, sessions_this_month, hours_this_month, last_session_at)
+                    VALUES (?, 1, ?, 1, ?, NOW())
+                ");
+                $vins->execute([$mentorId, $durationHours, $durationHours]);
+            }
+
+            // Mettre à jour le nombre d'étudiants aidés
+            $dst = $db->prepare("SELECT COUNT(DISTINCT student_id) as count FROM bookings WHERE mentor_id = ? AND status = 'completed'");
+            $dst->execute([$mentorId]);
+            $distinctStudents = $dst->fetch(PDO::FETCH_ASSOC)['count'];
+
+            $dstupd = $db->prepare("UPDATE volunteer_stats SET total_students_helped = ? WHERE user_id = ?");
+            $dstupd->execute([$distinctStudents, $mentorId]);
+
+            // Notifier le mentor
+            try {
+                $notif = new NotificationModel($db);
+                $notif->create(
+                    $mentorId,
+                    'session_completed',
+                    'Session confirmée par l\'étudiant',
+                    'L\'étudiant a confirmé sa présence. Les statistiques ont été mises à jour.',
+                    '/view/mentor/sessions.php',
+                    'Voir',
+                    $sessionId,
+                    'booking'
+                );
+            } catch (Exception $ne) {
+                error_log('Notification error (confirm in_person): ' . $ne->getMessage());
+            }
+
+            echo json_encode(['success' => true, 'message' => 'Présence confirmée et statistiques mises à jour']);
+        }
+
+        // Rejeter la confirmation (l'étudiant indique qu'il n'était pas présent)
+        if (($input['action'] ?? '') === 'reject_in_person') {
+            $sessionId = $input['session_id'] ?? null;
+
+            if (!$sessionId) {
+                echo json_encode(['success' => false, 'error' => 'Session manquante']);
+                exit;
+            }
+
+            // Vérifier que la session appartient à l'étudiant et est in_progress
+            $bst = $db->prepare("SELECT id, mentor_id FROM bookings WHERE id = ? AND student_id = ? AND status = 'in_progress' LIMIT 1");
+            $bst->execute([$sessionId, $userId]);
+            $booking = $bst->fetch(PDO::FETCH_ASSOC);
+
+            if (!$booking) {
+                echo json_encode(['success' => false, 'error' => 'Session non trouvée']);
+                exit;
+            }
+
+            // Marquer la session comme "no_show"
+            $upd = $db->prepare("UPDATE bookings SET status = 'no_show' WHERE id = ?");
+            $upd->execute([$sessionId]);
+
+            // Notifier le mentor
+            try {
+                $notif = new NotificationModel($db);
+                $notif->create(
+                    $booking['mentor_id'],
+                    'session_no_show',
+                    'Absence signalée',
+                    'L\'étudiant indique qu\'il n\'a pas assisté à la session.',
+                    '/view/mentor/sessions.php',
+                    'Voir',
+                    $sessionId,
+                    'booking'
+                );
+            } catch (Exception $ne) {
+                error_log('Notification error (reject in_person): ' . $ne->getMessage());
+            }
+
+            echo json_encode(['success' => true, 'message' => 'Absence signalée']);
+        }
     }
 
 } catch (Exception $e) {

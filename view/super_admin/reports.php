@@ -4,6 +4,8 @@
 session_start();
 require_once '../../config/config.php';
 require_once '../../config/super_admin_check.php';
+// masquer les erreurs de deprecation pour éviter les problèmes d'affichage
+error_reporting(E_ALL & ~E_DEPRECATED);
 
 requireSuperAdmin();
 

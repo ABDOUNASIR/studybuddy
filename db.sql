@@ -865,7 +865,6 @@ CREATE TABLE notifications (
     INDEX idx_type (type)
 );
 
-ALTER TABLE `subjects` ADD `updated_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP AFTER `created_at`; 
 -- =============================================
 -- SESSIONS DE VISIOCONFÉRENCE
 -- =============================================
@@ -923,6 +922,8 @@ CREATE TABLE favorites (
 ALTER TABLE `badges` ADD `updated_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP AFTER `created_at`; 
 ALTER TABLE `settings_history` ADD `setting_key` VARCHAR(200) NULL DEFAULT NULL AFTER `ip_address`; 
 ALTER TABLE `system_settings` ADD `setting_name` VARCHAR(200) NULL DEFAULT NULL AFTER `id`; 
+
+ALTER TABLE `subjects` ADD `updated_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP AFTER `created_at`; 
 -- =============================================
 -- PARAMÈTRES SYSTÈME
 -- =============================================

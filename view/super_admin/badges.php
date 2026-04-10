@@ -89,18 +89,28 @@ function awardBadgeToUser($user_id, $badge_id, $awarded_by = null, $reason = nul
         $result = $stmt->execute([$user_id, $badge_id, $awarded_by, $reason]);
         
         if ($result) {
-            // Créer une notification
+            // Créer une notification et envoyer un e-mail via NotificationModel si disponible
             $badge = $db->prepare("SELECT name FROM badges WHERE id = ?");
             $badge->execute([$badge_id]);
-            $badge_name = $badge->fetch()['name'];
-            
-            $notif = $db->prepare("
-                INSERT INTO notifications (user_id, type, title, message, reference_id, reference_type)
-                VALUES (?, 'badge_earned', 'Nouveau badge débloqué !', 
-                        'Vous avez obtenu le badge \"' . ? . '\"', ?, 'badge')
-            ");
-            $notif->execute([$user_id, $badge_name, $badge_id]);
-            
+            $badge_name = $badge->fetch()['name'] ?? '';
+
+            $message = 'Vous avez obtenu le badge "' . $badge_name . '"';
+
+            // Try to use NotificationModel if available (it also handles e-mail)
+            try {
+                if (class_exists('NotificationModel')) {
+                    $nm = new NotificationModel($db);
+                    $nm->create($user_id, 'badge_earned', 'Nouveau badge débloqué !', $message, '/profile.php', 'Voir le profil', $badge_id, 'badge');
+                } else {
+                    // Fallback: insert directly into notifications
+                    $notif = $db->prepare("INSERT INTO notifications (user_id, type, title, message, reference_id, reference_type, created_at) VALUES (?, 'badge_earned', ?, ?, ?, 'badge', NOW())");
+                    $notif->execute([$user_id, 'Nouveau badge débloqué !', $message, $badge_id]);
+                }
+            } catch (Exception $e) {
+                // Don't break awarding if notification fails
+                error_log('Badge notification error: ' . $e->getMessage());
+            }
+
             return true;
         }
     }
@@ -221,6 +231,9 @@ $users_list = $db->query("
     WHERE is_active = 1 
     ORDER BY first_name
 ")->fetchAll(PDO::FETCH_ASSOC);
+
+// Récupérer tous les badges actifs pour la sélection d'attribution
+$all_badges = $db->query("SELECT id, name, icon, color, description FROM badges WHERE is_active = 1 ORDER BY position ASC, name ASC")->fetchAll(PDO::FETCH_ASSOC);
 
 // Récupérer les statistiques globales
 $stats = [];
@@ -391,14 +404,39 @@ if (isset($_GET['toggle']) && isset($_GET['id'])) {
 // ATTRIBUER un badge à un utilisateur
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['award_badge'])) {
     $badge_id = (int)$_POST['badge_id'];
-    $user_id = (int)$_POST['user_id'];
     $reason = sanitize($_POST['reason'] ?? '');
-    
-    if (awardBadgeToUser($user_id, $badge_id, $_SESSION['user_id'], $reason)) {
-        logActivity($_SESSION['user_id'], 'badge_awarded', "Badge #$badge_id attribué à l'utilisateur #$user_id", $_SERVER['REMOTE_ADDR']);
-        redirectWithMessage('badges.php', 'success', 'Badge attribué avec succès.');
+
+    // Accept single user_id or multiple user_ids[]
+    $user_ids = [];
+    if (isset($_POST['user_ids']) && is_array($_POST['user_ids'])) {
+        foreach ($_POST['user_ids'] as $uid) {
+            $user_ids[] = (int)$uid;
+        }
+    } elseif (isset($_POST['user_id'])) {
+        $user_ids[] = (int)$_POST['user_id'];
+    }
+
+    if (empty($user_ids)) {
+        redirectWithMessage('badges.php', 'error', 'Veuillez sélectionner au moins un utilisateur.');
+    }
+
+    $awarded = 0;
+    $skipped = 0;
+    foreach ($user_ids as $uid) {
+        if (awardBadgeToUser($uid, $badge_id, $_SESSION['user_id'], $reason)) {
+            $awarded++;
+            logActivity($_SESSION['user_id'], 'badge_awarded', "Badge #$badge_id attribué à l'utilisateur #$uid", $_SERVER['REMOTE_ADDR']);
+        } else {
+            $skipped++;
+        }
+    }
+
+    if ($awarded > 0) {
+        $msg = $awarded . ' badge(s) attribué(s)';
+        if ($skipped > 0) $msg .= ' — ' . $skipped . ' déjà possédés';
+        redirectWithMessage('badges.php', 'success', $msg . '.');
     } else {
-        redirectWithMessage('badges.php', 'error', 'Ce badge est déjà attribué à cet utilisateur.');
+        redirectWithMessage('badges.php', 'error', 'Aucun badge attribué : tous les utilisateurs sélectionnés avaient déjà ce badge.');
     }
 }
 
@@ -636,7 +674,7 @@ $available_icons = [
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
     <!-- Chart.js -->
-    <script src="https://cdn.jsdelivr.net/npm/chart."></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <!-- SortableJS -->
     <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
@@ -700,6 +738,11 @@ $available_icons = [
 
     .gradient-bg {
         background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    .chart-container {
+        position: relative;
+        height: 300px;
+        width: 100%;
     }
     </style>
 </head>
@@ -831,7 +874,9 @@ $available_icons = [
                             <i class="fas fa-chart-pie text-green-500 mr-2"></i>
                             Distribution par type
                         </h2>
-                        <canvas id="typeChart" height="200"></canvas>
+                        <div class="chart-container">
+                            <canvas id="typeChart"></canvas>
+                        </div>
                         <div class="mt-4 space-y-2">
                             <?php foreach ($badges_by_type as $type): ?>
                             <div class="flex justify-between text-sm">
@@ -1450,7 +1495,13 @@ $available_icons = [
 
             <form method="POST" id="awardBadgeForm">
                 <input type="hidden" name="award_badge" value="1">
-                <input type="hidden" name="badge_id" id="award_badge_id">
+                <label class="block text-sm font-medium text-gray-700 mb-2">Sélectionner le badge</label>
+                <select name="badge_id" id="award_badge_id" class="w-full px-3 py-2 border border-gray-300 rounded-lg mb-3 focus:ring-2 focus:ring-purple-500">
+                    <option value="">-- Sélectionnez un badge --</option>
+                    <?php foreach ($all_badges as $ab): ?>
+                    <option value="<?php echo $ab['id']; ?>"><?php echo htmlspecialchars($ab['name']); ?></option>
+                    <?php endforeach; ?>
+                </select>
 
                 <div class="mb-4">
                     <label class="block text-sm font-medium text-gray-700 mb-2">Badge à attribuer</label>
@@ -1467,28 +1518,28 @@ $available_icons = [
 
                 <div class="mb-4">
                     <label class="block text-sm font-medium text-gray-700 mb-2">Attribuer à</label>
-                    <select name="user_id" id="award_user_id" required
-                        class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500">
-                        <option value="">Sélectionnez un utilisateur</option>
-                        <optgroup label="Mentors">
-                            <?php foreach ($users_list as $user): ?>
-                            <?php if ($user['role'] == 'mentor'): ?>
-                            <option value="<?php echo $user['id']; ?>">
-                                <?php echo htmlspecialchars($user['first_name'] . ' ' . $user['last_name'] . ' - ' . $user['email']); ?>
-                            </option>
-                            <?php endif; ?>
-                            <?php endforeach; ?>
-                        </optgroup>
-                        <optgroup label="Étudiants">
-                            <?php foreach ($users_list as $user): ?>
-                            <?php if ($user['role'] == 'student'): ?>
-                            <option value="<?php echo $user['id']; ?>">
-                                <?php echo htmlspecialchars($user['first_name'] . ' ' . $user['last_name']); ?>
-                            </option>
-                            <?php endif; ?>
-                            <?php endforeach; ?>
-                        </optgroup>
-                    </select>
+                        <select name="user_ids[]" id="award_user_ids" required multiple size="8"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500">
+                            <option value="">Sélectionnez un ou plusieurs utilisateurs (maintenez Ctrl/Commande)</option>
+                            <optgroup label="Mentors">
+                                <?php foreach ($users_list as $user): ?>
+                                <?php if ($user['role'] == 'mentor'): ?>
+                                <option value="<?php echo $user['id']; ?>">
+                                    <?php echo htmlspecialchars($user['first_name'] . ' ' . $user['last_name'] . ' - ' . $user['email']); ?>
+                                </option>
+                                <?php endif; ?>
+                                <?php endforeach; ?>
+                            </optgroup>
+                            <optgroup label="Étudiants">
+                                <?php foreach ($users_list as $user): ?>
+                                <?php if ($user['role'] == 'student'): ?>
+                                <option value="<?php echo $user['id']; ?>">
+                                    <?php echo htmlspecialchars($user['first_name'] . ' ' . $user['last_name']); ?>
+                                </option>
+                                <?php endif; ?>
+                                <?php endforeach; ?>
+                            </optgroup>
+                        </select>
                 </div>
 
                 <div class="mb-4">
@@ -1601,6 +1652,32 @@ $available_icons = [
         // Initialisation des compteurs
         updateAutoAwardCount();
         updateUpcomingBadges();
+        
+        // Lorsque l'admin change le badge sélectionné, afficher ses infos
+        $('#award_badge_id').change(function() {
+            var id = $(this).val();
+            if (!id) {
+                $('#award_badge_name').text('-');
+                $('#award_badge_desc').text('-');
+                $('#award_badge_info .bg-blue-500').css('background-color', '#3B82F6');
+                $('#award_badge_info i').attr('class', 'fas fa-medal');
+                return;
+            }
+
+            $.ajax({
+                url: 'ajax/get_badge.php',
+                method: 'GET',
+                data: { id: id },
+                success: function(response) {
+                    if (response.success) {
+                        $('#award_badge_name').text(response.badge.name || '-');
+                        $('#award_badge_desc').text(response.badge.description || 'Aucune description');
+                        $('#award_badge_info .bg-blue-500').css('background-color', response.badge.color || '#3B82F6');
+                        $('#award_badge_info i').attr('class', response.badge.icon || 'fas fa-medal');
+                    }
+                }
+            });
+        });
     });
 
     // =========================================
@@ -1701,25 +1778,16 @@ $available_icons = [
 
     function openAwardModal(badgeId = null, badgeName = null) {
         if (badgeId) {
-            $('#award_badge_id').val(badgeId);
-            $('#award_badge_name').text(badgeName);
-
-            // Récupérer les infos du badge
-            $.ajax({
-                url: 'ajax/get_badge.php',
-                method: 'GET',
-                data: {
-                    id: badgeId
-                },
-                success: function(response) {
-                    if (response.success) {
-                        $('#award_badge_desc').text(response.badge.description || 'Aucune description');
-                        $('#award_badge_info .bg-blue-500').css('background-color', response.badge.color ||
-                            '#3B82F6');
-                        $('#award_badge_info i').attr('class', response.badge.icon || 'fas fa-medal');
-                    }
-                }
-            });
+            // Pré-sélectionner le badge dans le select puis charger ses infos
+            $('#award_badge_id').val(badgeId).trigger('change');
+            if (badgeName) $('#award_badge_name').text(badgeName);
+        } else {
+            // Aucun badge pré-sélectionné : réinitialiser
+            $('#award_badge_id').val('');
+            $('#award_badge_name').text('-');
+            $('#award_badge_desc').text('-');
+            $('#award_badge_info .bg-blue-500').css('background-color', '#3B82F6');
+            $('#award_badge_info i').attr('class', 'fas fa-medal');
         }
 
         document.getElementById('awardModal').classList.remove('hidden');

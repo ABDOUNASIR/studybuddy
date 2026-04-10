@@ -326,12 +326,19 @@ require_once '../../model/headerMentor.php';
                                     <span>Tableau de bord Mentor</span>
                                 </a>
                                 <?php endif; ?>
-                                <?php if ($user_role === 'admin' || $user_role === 'super_admin'): ?>
-                                <a href="../../view/admin/dashboard"
+                                <?php if ($user_role === 'admin'): ?>
+                                <a href="../../view/admin/"
                                     class="flex items-center space-x-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg p-2 sm:p-2.5 transition-colors dropdown-item text-sm sm:text-base">
                                     <i class="fas fa-shield-alt w-4 sm:w-5"></i>
                                     <span>Administration</span>
                                 </a>
+                                <?php endif; ?>
+                                                                 <?php if ($user_role === 'super_admin'): ?>
+                                    <a href="../../view/super_admin/"
+                                        class="flex items-center space-x-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg p-2 sm:p-2.5 transition-colors dropdown-item text-sm sm:text-base">
+                                        <i class="fas fa-shield-alt w-4 sm:w-5"></i>
+                                        <span>Super Administration</span>
+                                    </a>
                                 <?php endif; ?>
                                 <div class="border-t border-gray-200 dark:border-gray-700 mt-1 sm:mt-2 pt-1 sm:pt-2">
                                     <button id="logoutButton"

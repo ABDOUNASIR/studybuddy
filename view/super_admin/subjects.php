@@ -364,6 +364,12 @@ $available_icons = [
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <style>
+    .chart-container {
+        position: relative;
+        height: 300px;
+        width: 100%;
+    }
+
     .sidebar {
         transition: transform 0.3s ease;
     }
@@ -534,7 +540,9 @@ $available_icons = [
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
                     <div class="bg-white rounded-xl shadow-sm p-6">
                         <h2 class="text-lg font-bold text-gray-800 mb-4">Distribution par catégorie</h2>
-                        <canvas id="categoryChart" height="250"></canvas>
+                        <div class="chart-container">
+                            <canvas id="categoryChart"></canvas>
+                        </div>
                     </div>
                     <div class="bg-white rounded-xl shadow-sm p-6">
                         <h2 class="text-lg font-bold text-gray-800 mb-4">Top 5 matières par mentors</h2>

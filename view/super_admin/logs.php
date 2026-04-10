@@ -656,7 +656,7 @@ if (isset($_GET['delete_all'])) {
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
     <!-- Chart.js -->
-    <script src="https://cdn.jsdelivr.net/npm/chart."></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <!-- Flatpickr -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
@@ -668,6 +668,11 @@ if (isset($_GET['delete_all'])) {
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
 
     <style>
+    .chart-container {
+        position: relative;
+        height: 300px;
+        width: 100%;
+    }
     .sidebar {
         transition: transform 0.3s ease;
     }
@@ -859,7 +864,9 @@ if (isset($_GET['delete_all'])) {
                             <i class="fas fa-chart-line text-green-500 mr-2"></i>
                             Activité utilisateur (24h)
                         </h2>
-                        <canvas id="activityChart" height="200"></canvas>
+                        <div class="chart-container">
+                            <canvas id="activityChart"></canvas>
+                        </div>
                     </div>
 
                     <!-- Résumé des erreurs -->

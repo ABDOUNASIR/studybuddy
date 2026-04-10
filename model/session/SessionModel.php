@@ -41,6 +41,7 @@ class SessionModel {
         // Mapping des onglets vers les statuts SQL
         $statusMap = [
             'upcoming' => "status IN ('confirmed') AND session_date >= CURDATE()",
+            'to_confirm' => "status = 'in_progress'",
             'pending'  => "status = 'pending'",
             'completed'=> "status = 'completed' OR (status = 'confirmed' AND session_date < CURDATE())", // Inclus les oubliés
             'cancelled'=> "status IN ('cancelled', 'rejected')"
@@ -54,7 +55,7 @@ class SessionModel {
 
         $sql = "SELECT 
                     b.id, b.session_date, b.start_time, b.end_time, b.duration_minutes,
-                    b.status, b.modality, b.meeting_link, b.description,
+                    b.status, b.modality, b.meeting_link, b.description, b.objectives, b.student_notes,
                     s.name as subject_name,
                     u.first_name as mentor_first_name, u.last_name as mentor_last_name, u.avatar
                 FROM bookings b

@@ -634,7 +634,7 @@ if (isset($_GET['delete']) && isset($_GET['id'])) {
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
     <!-- Chart.js -->
-    <script src="https://cdn.jsdelivr.net/npm/chart."></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <!-- Datepicker -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
@@ -642,6 +642,12 @@ if (isset($_GET['delete']) && isset($_GET['id'])) {
     <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/fr.js"></script>
 
     <style>
+    .chart-container {
+        position: relative;
+        height: 300px;
+        width: 100%;
+    }
+
     .sidebar {
         transition: transform 0.3s ease;
     }
@@ -833,7 +839,9 @@ if (isset($_GET['delete']) && isset($_GET['id'])) {
                     <!-- Sessions par jour -->
                     <div class="bg-white rounded-xl shadow-sm p-6 lg:col-span-2">
                         <h2 class="text-lg font-bold text-gray-800 mb-4">Sessions des 7 derniers jours</h2>
-                        <canvas id="sessionsChart" height="250"></canvas>
+                        <div class="chart-container">
+                            <canvas id="sessionsChart"></canvas>
+                        </div>
                     </div>
 
                     <!-- Top mentors -->

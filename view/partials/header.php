@@ -396,10 +396,16 @@ header.sticky {
                                         <span>Tableau de bord Mentor</span>
                                     </a>
                                 <?php endif; ?>
-                                <?php if ($user_role === 'admin' || $user_role === 'super_admin'): ?>
+                                <?php if ($user_role === 'admin'): ?>
                                     <a href="admin/dashboard" class="flex items-center space-x-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg p-2 sm:p-2.5 transition-colors dropdown-item text-sm sm:text-base">
                                         <i class="fas fa-shield-alt w-4 sm:w-5"></i>
                                         <span>Administration</span>
+                                    </a>
+                                <?php endif; ?>
+                                 <?php if ($user_role === 'super_admin'): ?>
+                                    <a href="super_admin/" class="flex items-center space-x-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg p-2 sm:p-2.5 transition-colors dropdown-item text-sm sm:text-base">
+                                        <i class="fas fa-shield-alt w-4 sm:w-5"></i>
+                                        <span>Super Administration</span>
                                     </a>
                                 <?php endif; ?>
                                 <div class="border-t border-gray-200 dark:border-gray-700 mt-1 sm:mt-2 pt-1 sm:pt-2">
@@ -429,7 +435,7 @@ header.sticky {
 
 <?php if ($isLoggedIn): ?>
 <!-- Notifications Dropdown -->
-<div id="notificationsDropdown" class="hidden absolute right-0 mt-2 w-80 bg-white dark:bg-gray-800 rounded-lg shadow-lg z-50 border border-gray-200 dark:border-gray-700 notification-dropdown">
+<div  id="notificationsDropdown" class="hidden absolute right-0 mt-2 w-80 bg-white dark:bg-gray-800 rounded-lg shadow-lg z-50 border border-gray-200 dark:border-gray-700 notification-dropdown">
     <div class="p-3 sm:p-4 border-b border-gray-200 dark:border-gray-700">
         <div class="flex justify-between items-center">
             <h3 class="font-semibold text-gray-800 dark:text-white text-sm sm:text-base">Notifications</h3>

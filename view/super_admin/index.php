@@ -5,6 +5,9 @@ session_start();
 require_once '../../config/config.php';
 require_once '../../config/super_admin_check.php';
 
+// masquer les erreurs de deprecation pour éviter les problèmes d'affichage
+error_reporting(E_ALL & ~E_DEPRECATED);
+
 requireSuperAdmin();
 
 $db = getDatabaseConnection();
@@ -133,6 +136,12 @@ $session_stats_weekly = $stmt->fetchAll(PDO::FETCH_ASSOC);
     .stat-card:hover {
         transform: translateY(-5px);
         box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+    }
+
+    .chart-container {
+        position: relative;
+        height: 300px;
+        width: 100%;
     }
 
     .sidebar {
@@ -371,11 +380,15 @@ $session_stats_weekly = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
                     <div class="bg-white rounded-xl shadow-sm p-6">
                         <h2 class="text-lg font-bold text-gray-800 mb-4">Nouveaux utilisateurs (7 jours)</h2>
-                        <canvas id="usersChart" height="200"></canvas>
+                        <div class="chart-container">
+                            <canvas id="usersChart"></canvas>
+                        </div>
                     </div>
                     <div class="bg-white rounded-xl shadow-sm p-6">
                         <h2 class="text-lg font-bold text-gray-800 mb-4">Nouvelles sessions (7 jours)</h2>
-                        <canvas id="sessionsChart" height="200"></canvas>
+                        <div class="chart-container">
+                            <canvas id="sessionsChart"></canvas>
+                        </div>
                     </div>
                 </div>
 

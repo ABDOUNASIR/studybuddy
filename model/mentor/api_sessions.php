@@ -75,6 +75,49 @@ try {
             $model->deleteAvailability($input['id'], $mentorId);
             echo json_encode(['success' => true]);
         }
+        
+        elseif ($action === 'start_in_person') {
+            $sessionId = $input['session_id'] ?? null;
+            if (!$sessionId) {
+                throw new Exception("ID de session manquant");
+            }
+            
+            // Vérifier que la session appartient au mentor
+            $stmt = $db->prepare("SELECT id FROM bookings WHERE id = ? AND mentor_id = ? LIMIT 1");
+            $stmt->execute([$sessionId, $mentorId]);
+            if (!$stmt->fetch()) {
+                throw new Exception("Session non trouvée ou accès refusé");
+            }
+            
+            // Mettre à jour le statut de la session à 'in_progress'
+            $stmt = $db->prepare("UPDATE bookings SET status = 'in_progress' WHERE id = ? AND mentor_id = ?");
+            $stmt->execute([$sessionId, $mentorId]);
+            
+            // Notifier l'étudiant
+            try {
+                $stmt = $db->prepare("SELECT student_id, session_date, start_time FROM bookings WHERE id = ? LIMIT 1");
+                $stmt->execute([$sessionId]);
+                $booking = $stmt->fetch(PDO::FETCH_ASSOC);
+                
+                if ($booking) {
+                    $notif = new NotificationModel($db);
+                    $notif->create(
+                        $booking['student_id'],
+                        'session_started',
+                        'Session démarrée',
+                        'Le mentor a démarré la session. Veuillez confirmer votre présence.',
+                        '/view/sessions.php',
+                        'Confirmer ma présence',
+                        $sessionId,
+                        'booking'
+                    );
+                }
+            } catch (Exception $ne) {
+                error_log('Notification error (session start): ' . $ne->getMessage());
+            }
+            
+            echo json_encode(['success' => true, 'message' => 'Session démarrée']);
+        }
     }
 } catch (Exception $e) {
     http_response_code(500);

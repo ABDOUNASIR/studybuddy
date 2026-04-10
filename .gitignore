@@ -1,0 +1,16 @@
+# Fichiers système
+Thumbs.db
+.DS_Store
+
+# Dossiers de dépendances (si vous utilisez Composer ou NPM)
+/vendor/
+/node_modules/
+
+# Fichiers de configuration sensibles (votre mot de passe BDD par exemple)
+.env
+config.local.php
+
+# Logs et dossiers temporaires
+*.log
+/tmp/
+/cache/
